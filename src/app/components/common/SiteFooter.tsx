@@ -37,9 +37,6 @@ const footerLinks = [
   { label: "Store Locator", href: "/storelocator" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
-];
-
-const additionalFooterLinks = [
   { label: "Investors", href: "/investors" },
   { label: "Career", href: "/career" },
   { label: "Merchandise", href: "/merchandise" },
@@ -84,13 +81,6 @@ export default function SiteFooter() {
       <nav className={styles.footerNav} aria-label="Footer navigation">
         <div className={styles.footerLinkRow}>
           {footerLinks.map((link) => (
-            <Link key={link.href} href={link.href} className={styles.footerLink}>
-              {link.label}
-            </Link>
-          ))}
-        </div>
-        <div className={`${styles.footerLinkRow} ${styles.footerLinkRowAdditional}`}>
-          {additionalFooterLinks.map((link) => (
             <Link key={link.href} href={link.href} className={styles.footerLink}>
               {link.label}
             </Link>

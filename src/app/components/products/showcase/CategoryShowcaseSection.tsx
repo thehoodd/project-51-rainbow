@@ -4,6 +4,7 @@ import React, { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ProductCategory } from "@/data/categories";
+import CategoryOrbitLabel from "./CategoryOrbitLabel";
 
 /**
  * Curated category keywords for Concept C Curved Orbit Typography.
@@ -40,6 +41,7 @@ export default function CategoryShowcaseSection({
   totalCategories,
 }: CategoryShowcaseSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   // Even index = Image Left, Text Right (Category 01, 03, 05...)
@@ -81,22 +83,6 @@ export default function CategoryShowcaseSection({
 
   const bannerSrc = category.bannerImage || category.composition;
   const keywords = CATEGORY_ORBIT_KEYWORDS[category.slug] || DEFAULT_ORBIT_KEYWORDS;
-  const pathId = `orbit-curve-${category.slug}`;
-
-  // =========================================================================
-  // REVERSED CAPSULE SVG CURVES (Concept C Orbit Typography):
-  // 1. LEFT IMAGE (capsule--left):
-  //    Outer left is FLAT (touches viewport). Inner right is CURVED (faces center).
-  //    Keywords run along top edge and curve down the upper-right rounded edge.
-  // 2. RIGHT IMAGE (capsule--right):
-  //    Outer right is FLAT (touches viewport). Inner left is CURVED (faces center).
-  //    Keywords start on upper-left curve and flow across top edge towards outer right.
-  // Both paths read naturally left-to-right, are upright, and mirror each other across X=500.
-  // =========================================================================
-  const leftPathD = "M 260,12 L 825,12 C 910,12 975,65 985,145";
-  const rightPathD = "M 15,145 C 25,65 90,12 175,12 L 740,12";
-  const currentPathD = isImageLeft ? leftPathD : rightPathD;
-  const startOffset = "3%";
 
   return (
     <section
@@ -124,37 +110,17 @@ export default function CategoryShowcaseSection({
               : "category-capsule-container--right"
           }`}
         >
-          {/* Concept C: Floating Curved Orbit Typography (SVG textPath) */}
-          <div className="category-orbit-wrapper" aria-hidden="true">
-            <svg
-              className="category-orbit-svg"
-              viewBox="0 0 1000 390"
-              preserveAspectRatio="none"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <defs>
-                <path id={pathId} d={currentPathD} />
-              </defs>
-              <text className="category-orbit-text">
-                <textPath href={`#${pathId}`} startOffset={startOffset}>
-                  {keywords.map((word, i) => (
-                    <React.Fragment key={i}>
-                      {i > 0 && (
-                        <tspan className="category-orbit-diamond">
-                          {"   "}◆{"   "}
-                        </tspan>
-                      )}
-                      <tspan className="category-orbit-word">{word}</tspan>
-                    </React.Fragment>
-                  ))}
-                </textPath>
-              </text>
-            </svg>
-          </div>
+          {/* Concept C: Floating Curved Orbit Typography (Measured Arc + Straight SVG) */}
+          <CategoryOrbitLabel
+            slug={category.slug}
+            keywords={keywords}
+            isImageLeft={isImageLeft}
+            frameRef={frameRef}
+          />
 
           {/* Concept A: Inward-Facing Curved Capsule Frame (Flat Outer Edge) */}
           <div
+            ref={frameRef}
             className={`category-capsule-frame ${orientationClass} ${
               isImageLeft
                 ? "category-capsule-frame--left"

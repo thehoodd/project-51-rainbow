@@ -84,25 +84,26 @@
 }
 
 .footerLinkRow {
+  --footer-col-gap: clamp(10px, 1.8vw, 24px);
+  --footer-row-gap: 14px;
+  width: min(100%, 1080px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px clamp(25px, 5vw, 50px);
-}
-
-.footerLinkRowAdditional {
-  width: min(100%, 820px);
-  justify-content: space-between;
+  gap: var(--footer-row-gap) var(--footer-col-gap);
 }
 
 .footerLink {
+  flex: 0 0 calc((100% - 6 * var(--footer-col-gap)) / 7);
+  box-sizing: border-box;
+  text-align: center;
+  white-space: nowrap;
   color: #281e19;
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   transition: color 160ms ease;
-  margin-top: 10px;
 }
 
 .footerLink:hover {
@@ -219,9 +220,9 @@
   color: #f1592b;
 }
 
-/* TABLET VIEW - 7 LINKS LEFT + 7 LINKS RIGHT */
+/* TABLET VIEW - MAX 4 PER ROW, CENTRED */
 
-@media (min-width: 641px) and (max-width: 1024px) {
+@media (min-width: 601px) and (max-width: 1024px) {
   .socialContactBar {
     margin: 0 35px;
     padding: 16px 10px;
@@ -229,36 +230,27 @@
   }
 
   .footerNav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 0;
     min-height: auto;
     margin: 0 35px;
     padding: 24px 10px;
   }
 
-  .footerLinkRow,
-  .footerLinkRowAdditional {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 18px;
+  .footerLinkRow {
+    --footer-col-gap: 16px;
+    --footer-row-gap: 16px;
     width: 100%;
   }
 
   .footerLink {
-    margin-top: 0;
+    flex: 0 0 calc((100% - 3 * var(--footer-col-gap)) / 4);
     font-size: 0.95rem;
-    text-align: center;
   }
 }
 
 
-/* MOBILE VIEW - 7 LINKS LEFT, 7 LINKS RIGHT */
+/* MOBILE VIEW - 2 PER ROW, CENTRED */
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .socialContactBar {
     margin: 0 15px;
     padding: 16px 8px;
@@ -300,29 +292,20 @@
   }
 
   .footerNav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 0;
     min-height: auto;
     margin: 0 15px;
     padding: 20px 5px;
   }
 
-  .footerLinkRow,
-  .footerLinkRowAdditional {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 16px;
+  .footerLinkRow {
+    --footer-col-gap: 12px;
+    --footer-row-gap: 14px;
     width: 100%;
   }
 
   .footerLink {
-    margin-top: 0;
-    font-size: 0.82rem;
-    text-align: center;
+    flex: 0 0 calc((100% - var(--footer-col-gap)) / 2);
+    font-size: 0.88rem;
   }
 }
 
