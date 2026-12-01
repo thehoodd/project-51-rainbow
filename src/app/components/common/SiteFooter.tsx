@@ -43,6 +43,7 @@ const additionalFooterLinks = [
   { label: "Investors", href: "/investors" },
   { label: "Career", href: "/career" },
   { label: "Merchandise", href: "/merchandise" },
+  { label: "Checkout", href: "/merchandise/checkout" },
   { label: "Rainbow Club", href: "/rainbow-club" },
   { label: "Events", href: "/events" },
   { label: "Blogs", href: "/blogs" },

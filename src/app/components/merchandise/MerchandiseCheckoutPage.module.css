@@ -1,0 +1,497 @@
+.page {
+  min-height: calc(100vh - 80px);
+  padding: clamp(32px, 5vw, 60px) 20px 80px;
+  background: #fffcee;
+  color: #382747;
+}
+
+.container {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(32px, 4.5vw, 48px);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #f1592b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: #6d5686;
+  font-family: var(--font-shrikhand), serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.subtitle {
+  margin: 14px auto 0;
+  color: rgba(56, 39, 71, 0.78);
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  line-height: 1.6;
+}
+
+/* Empty State */
+
+.emptyCard {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 44px 28px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1.5px solid #f6e9d5;
+  box-shadow: 0 12px 32px rgba(40, 30, 25, 0.05);
+  text-align: center;
+}
+
+.emptyTitle {
+  margin: 0 0 10px;
+  color: #6d5686;
+  font-family: var(--font-shrikhand), serif;
+  font-size: 1.85rem;
+  font-weight: 400;
+}
+
+.emptyText {
+  margin: 0 0 24px;
+  color: rgba(56, 39, 71, 0.78);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.exploreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: #f1592b;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-decoration: none;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.exploreBtn:hover {
+  background: #6d5686;
+  transform: translateY(-1px);
+}
+
+/* Main Checkout Two-Column Grid */
+
+.checkoutGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.cartCard,
+.formCard {
+  background: #fff;
+  border-radius: 24px;
+  border: 1.5px solid #f6e9d5;
+  padding: 28px 24px;
+  box-shadow: 0 12px 32px rgba(40, 30, 25, 0.05);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid #f6e9d5;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: #6d5686;
+  font-family: var(--font-shrikhand), serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.clearBtn {
+  background: none;
+  border: 1px solid rgba(109, 86, 134, 0.25);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: rgba(56, 39, 71, 0.8);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.clearBtn:hover {
+  border-color: #f1592b;
+  color: #f1592b;
+}
+
+/* Item Rows */
+
+.itemList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.itemRow {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #f6e9d5;
+}
+
+.thumbFrame {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: #fffcee;
+  border: 1px solid #f6e9d5;
+  overflow: hidden;
+}
+
+.thumbImg {
+  object-fit: contain;
+  padding: 8%;
+}
+
+.itemInfo {
+  min-width: 0;
+}
+
+.itemName {
+  margin: 0;
+  color: #6d5686;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.unitPrice {
+  margin: 3px 0 0;
+  color: rgba(56, 39, 71, 0.72);
+  font-size: 0.85rem;
+}
+
+.itemControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(109, 86, 134, 0.25);
+  border-radius: 999px;
+  background: #fffcee;
+  height: 30px;
+  overflow: hidden;
+}
+
+.stepperBtn {
+  width: 28px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #6d5686;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stepperBtn:hover:not(:disabled) {
+  background: rgba(241, 89, 43, 0.1);
+  color: #f1592b;
+}
+
+.stepperBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.stepperValue {
+  min-width: 24px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #382747;
+}
+
+.removeBtn {
+  background: none;
+  border: 0;
+  padding: 2px 4px;
+  color: rgba(56, 39, 71, 0.72);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.removeBtn:hover {
+  color: #f1592b;
+}
+
+.lineTotalCol {
+  text-align: right;
+}
+
+.lineTotal {
+  color: #f1592b;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.subtotalRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 18px;
+}
+
+.subtotalLabel {
+  color: #382747;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.subtotalValue {
+  color: #f1592b;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.giftCardNote {
+  margin: 8px 0 0;
+  color: rgba(56, 39, 71, 0.75);
+  font-size: 0.84rem;
+}
+
+.backLinkWrap {
+  margin-top: 18px;
+}
+
+.backLink {
+  display: inline-block;
+  color: #6d5686;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: #f1592b;
+  text-decoration: underline;
+}
+
+/* Form */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  color: #f1592b;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.required {
+  color: #f1592b;
+}
+
+.optionalTag {
+  color: rgba(56, 39, 71, 0.6);
+  font-weight: 500;
+  font-size: 0.82rem;
+}
+
+.input {
+  width: 100%;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #382747;
+  background: #fff;
+  border: 1.5px solid #f6e9d5;
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.input:focus-visible {
+  border-color: #f1592b;
+  box-shadow: 0 0 0 3px rgba(241, 89, 43, 0.16);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 68px;
+}
+
+.inputError {
+  border-color: #c62828;
+  background: #fff9f9;
+}
+
+.errorText {
+  margin: 0;
+  color: #c62828;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.submitBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1592b;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(241, 89, 43, 0.25);
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.submitBtn:hover {
+  background: #6d5686;
+  transform: translateY(-1px);
+}
+
+/* Confirmation State */
+
+.confirmBox {
+  text-align: center;
+  padding: 16px 8px;
+}
+
+.confirmBadge {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: rgba(109, 86, 134, 0.12);
+  color: #6d5686;
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmTitle {
+  margin: 0 0 10px;
+  color: #6d5686;
+  font-family: var(--font-shrikhand), serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.confirmText {
+  margin: 0 0 22px;
+  color: rgba(56, 39, 71, 0.78);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.confirmActions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.secondaryBtn {
+  width: 100%;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #f6e9d5;
+  background: transparent;
+  color: #382747;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondaryBtn:hover {
+  border-color: #f1592b;
+  color: #f1592b;
+}
+
+@media (max-width: 900px) {
+  .checkoutGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 24px 14px 60px;
+  }
+
+  .cartCard,
+  .formCard {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .itemRow {
+    grid-template-columns: 60px 1fr;
+    gap: 12px;
+  }
+
+  .thumbFrame {
+    width: 60px;
+    height: 60px;
+  }
+
+  .lineTotalCol {
+    grid-column: 2;
+    text-align: left;
+  }
+}

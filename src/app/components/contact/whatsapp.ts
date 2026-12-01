@@ -193,6 +193,15 @@ export function buildWhatsAppUrl(
 }
 
 /**
+ * Builds a complete https://wa.me URL from any plain-text message string,
+ * reusing the shared WHATSAPP_NUMBER configuration.
+ */
+export function buildWhatsAppTextUrl(message: string, numberOverride?: string): string {
+  const cleanNumber = (numberOverride || WHATSAPP_NUMBER).replace(/\D/g, '');
+  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/**
  * Synchronously navigates or opens WhatsApp without async delays.
  * Returns true if window opening succeeded, false if popup blocked or unavailable.
  */
