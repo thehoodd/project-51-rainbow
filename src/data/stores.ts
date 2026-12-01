@@ -266,21 +266,21 @@ export function getStates(country?: string): string[] {
   return Array.from(new Set(filtered.map(s => s.state))).sort();
 }
 
-export function getCities(state?: string): string[] {
-  const filtered = state && state !== "all" ? STORES.filter(s => s.state.toLowerCase() === state.toLowerCase()) : STORES;
+export function getCities(state?: string, country?: string): string[] {
+  let filtered = STORES;
+  if (country && country !== "all") {
+    filtered = filtered.filter(s => s.country.toLowerCase() === country.toLowerCase());
+  }
+  if (state && state !== "all") {
+    filtered = filtered.filter(s => s.state.toLowerCase() === state.toLowerCase());
+  }
   return Array.from(new Set(filtered.map(s => s.city))).sort();
-}
-
-export function getPincodes(city?: string): string[] {
-  const filtered = city && city !== "all" ? STORES.filter(s => s.city.toLowerCase() === city.toLowerCase()) : STORES;
-  return Array.from(new Set(filtered.map(s => s.pincode))).sort();
 }
 
 export interface StoreFilterCriteria {
   country?: string;
   state?: string;
   city?: string;
-  pincode?: string;
   search?: string;
 }
 
@@ -293,9 +293,6 @@ export function filterStores(stores: Store[], criteria: StoreFilterCriteria): St
       return false;
     }
     if (criteria.city && criteria.city !== "all" && store.city.toLowerCase() !== criteria.city.toLowerCase()) {
-      return false;
-    }
-    if (criteria.pincode && criteria.pincode !== "all" && store.pincode !== criteria.pincode) {
       return false;
     }
     if (criteria.search && criteria.search.trim() !== "") {

@@ -1,6 +1,21 @@
 import { FormConfig } from './ContactForm';
 
 /**
+ * Configuration for the main Contact Us form on /contact.
+ */
+export const CONTACT_FORM_CONFIG: FormConfig = {
+  includeSubject: false,
+  indianMobileOnly: true,
+  emailLabel: 'Email',
+  addressLabel: 'Location',
+  addressAsTextInput: true,
+  addressAutoComplete: 'address-level2',
+  addressPlaceholder: 'e.g. Vesu, Surat',
+  descriptionLabel: 'Message',
+  locationBeforeMessage: true,
+};
+
+/**
  * Configuration for the Investor Enquiry form on /investors.
  */
 export const INVESTOR_FORM_CONFIG: FormConfig = {

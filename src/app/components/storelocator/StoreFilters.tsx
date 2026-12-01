@@ -11,7 +11,6 @@ interface StoreFiltersProps {
   countries: string[];
   states: string[];
   cities: string[];
-  pincodes: string[];
   totalCount: number;
 }
 
@@ -22,14 +21,12 @@ export function StoreFilters({
   countries,
   states,
   cities,
-  pincodes,
   totalCount,
 }: StoreFiltersProps) {
   const isFiltered = Boolean(
-    (criteria.country && criteria.country !== 'all') ||
+    (criteria.country && criteria.country !== 'India') ||
     (criteria.state && criteria.state !== 'all') ||
     (criteria.city && criteria.city !== 'all') ||
-    (criteria.pincode && criteria.pincode !== 'all') ||
     (criteria.search && criteria.search.trim() !== '')
   );
 
@@ -73,7 +70,7 @@ export function StoreFilters({
           <select
             id="filter-country"
             value={criteria.country || 'India'}
-            onChange={(e) => onChange({ ...criteria, country: e.target.value })}
+            onChange={(e) => onChange({ ...criteria, country: e.target.value, state: 'all', city: 'all' })}
             className={styles.filterSelect}
           >
             {countries.map((c) => (
@@ -92,10 +89,10 @@ export function StoreFilters({
           <select
             id="filter-state"
             value={criteria.state || 'all'}
-            onChange={(e) => onChange({ ...criteria, state: e.target.value, city: 'all', pincode: 'all' })}
+            onChange={(e) => onChange({ ...criteria, state: e.target.value, city: 'all' })}
             className={styles.filterSelect}
           >
-            <option value="all">All States (Gujarat)</option>
+            <option value="all">All States</option>
             {states.map((st) => (
               <option key={st} value={st}>
                 {st}
@@ -112,33 +109,13 @@ export function StoreFilters({
           <select
             id="filter-city"
             value={criteria.city || 'all'}
-            onChange={(e) => onChange({ ...criteria, city: e.target.value, pincode: 'all' })}
+            onChange={(e) => onChange({ ...criteria, city: e.target.value })}
             className={styles.filterSelect}
           >
-            <option value="all">All Cities ({cities.length})</option>
+            <option value="all">All Cities</option>
             {cities.map((city) => (
               <option key={city} value={city}>
                 {city}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Pincode Filter */}
-        <div className={styles.filterField}>
-          <label htmlFor="filter-pincode" className={styles.filterLabel}>
-            Pincode
-          </label>
-          <select
-            id="filter-pincode"
-            value={criteria.pincode || 'all'}
-            onChange={(e) => onChange({ ...criteria, pincode: e.target.value })}
-            className={styles.filterSelect}
-          >
-            <option value="all">All Pincodes</option>
-            {pincodes.map((pin) => (
-              <option key={pin} value={pin}>
-                {pin}
               </option>
             ))}
           </select>

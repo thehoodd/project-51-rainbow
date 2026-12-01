@@ -11,9 +11,17 @@ export interface FormConfig {
   title?: string;
   subtitle?: string;
   whatsAppGreeting?: string;
+  includeSubject?: boolean;
+  indianMobileOnly?: boolean;
+  emailLabel?: string;
   subjectPlaceholder?: string;
+  descriptionLabel?: string;
   descriptionPlaceholder?: string;
+  addressLabel?: string;
+  addressAsTextInput?: boolean;
+  addressAutoComplete?: string;
   addressPlaceholder?: string;
+  locationBeforeMessage?: boolean;
   submitButtonText?: string;
   doneTitle?: string;
   doneSubtitle?: string;
@@ -76,7 +84,7 @@ export function ContactForm({ config }: ContactFormProps = {}) {
   const emailRef = useRef<HTMLInputElement>(null);
   const subjectRef = useRef<HTMLInputElement>(null);
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
-  const addressRef = useRef<HTMLTextAreaElement>(null);
+  const addressRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
 
   const fieldRefMap: Record<keyof ContactFormData, React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>> = {
     firstName: firstNameRef,
@@ -102,8 +110,15 @@ export function ContactForm({ config }: ContactFormProps = {}) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    const validationOptions = {
+      includeSubject: mergedConfig.includeSubject !== false,
+      indianMobileOnly: Boolean(mergedConfig.indianMobileOnly),
+      locationLabel: mergedConfig.addressLabel,
+      messageLabel: mergedConfig.descriptionLabel,
+    };
+
     // 1. Client-side validation
-    const validationErrors = validateContactForm(formData);
+    const validationErrors = validateContactForm(formData, validationOptions);
     setErrors(validationErrors);
 
     const errorKeys = Object.keys(validationErrors) as (keyof ContactFormData)[];
@@ -118,7 +133,9 @@ export function ContactForm({ config }: ContactFormProps = {}) {
     // 2. Build URL with page-specific or default greeting
     let url = '';
     try {
-      url = buildWhatsAppUrl(formData, undefined, mergedConfig.whatsAppGreeting);
+      url = buildWhatsAppUrl(formData, undefined, mergedConfig.whatsAppGreeting, {
+        includeSubject: validationOptions.includeSubject,
+      });
       setWhatsAppUrl(url);
     } catch {
       setFormState('error');
@@ -295,7 +312,7 @@ export function ContactForm({ config }: ContactFormProps = {}) {
                 ref={emailRef}
                 id={`${prefix}email`}
                 name="email"
-                label="Email Address"
+                label={mergedConfig.emailLabel || 'Email Address'}
                 type="email"
                 value={formData.email}
                 onChange={handleChange}
@@ -307,50 +324,91 @@ export function ContactForm({ config }: ContactFormProps = {}) {
               />
             </div>
 
-            <FormField
-              ref={subjectRef}
-              id={`${prefix}subject`}
-              name="subject"
-              label="Subject"
-              type="text"
-              value={formData.subject}
-              onChange={handleChange}
-              error={errors.subject}
-              placeholder={mergedConfig.subjectPlaceholder}
-              maxLength={FIELD_LIMITS.subject}
-              required
-            />
+            {mergedConfig.includeSubject !== false && (
+              <FormField
+                ref={subjectRef}
+                id={`${prefix}subject`}
+                name="subject"
+                label="Subject"
+                type="text"
+                value={formData.subject}
+                onChange={handleChange}
+                error={errors.subject}
+                placeholder={mergedConfig.subjectPlaceholder}
+                maxLength={FIELD_LIMITS.subject}
+                required
+              />
+            )}
 
-            <FormField
-              ref={descriptionRef}
-              id={`${prefix}description`}
-              name="description"
-              label="Message Description"
-              isTextArea
-              rows={4}
-              value={formData.description}
-              onChange={handleChange}
-              error={errors.description}
-              placeholder={mergedConfig.descriptionPlaceholder}
-              maxLength={FIELD_LIMITS.description}
-              required
-            />
+            {mergedConfig.locationBeforeMessage ? (
+              <>
+                <FormField
+                  ref={addressRef}
+                  id={`${prefix}address`}
+                  name="address"
+                  label={mergedConfig.addressLabel || 'Your Location / Address'}
+                  type="text"
+                  isTextArea={!mergedConfig.addressAsTextInput}
+                  rows={2}
+                  value={formData.address}
+                  onChange={handleChange}
+                  error={errors.address}
+                  placeholder={mergedConfig.addressPlaceholder}
+                  maxLength={FIELD_LIMITS.address}
+                  autoComplete={mergedConfig.addressAutoComplete || 'street-address'}
+                  required
+                />
 
-            <FormField
-              ref={addressRef}
-              id={`${prefix}address`}
-              name="address"
-              label="Your Location / Address"
-              isTextArea
-              rows={2}
-              value={formData.address}
-              onChange={handleChange}
-              error={errors.address}
-              placeholder={mergedConfig.addressPlaceholder}
-              maxLength={FIELD_LIMITS.address}
-              autoComplete="street-address"
-              required
-            />
+                <FormField
+                  ref={descriptionRef}
+                  id={`${prefix}description`}
+                  name="description"
+                  label={mergedConfig.descriptionLabel || 'Message Description'}
+                  isTextArea
+                  rows={4}
+                  value={formData.description}
+                  onChange={handleChange}
+                  error={errors.description}
+                  placeholder={mergedConfig.descriptionPlaceholder}
+                  maxLength={FIELD_LIMITS.description}
+                  required
+                />
+              </>
+            ) : (
+              <>
+                <FormField
+                  ref={descriptionRef}
+                  id={`${prefix}description`}
+                  name="description"
+                  label={mergedConfig.descriptionLabel || 'Message Description'}
+                  isTextArea
+                  rows={4}
+                  value={formData.description}
+                  onChange={handleChange}
+                  error={errors.description}
+                  placeholder={mergedConfig.descriptionPlaceholder}
+                  maxLength={FIELD_LIMITS.description}
+                  required
+                />
+
+                <FormField
+                  ref={addressRef}
+                  id={`${prefix}address`}
+                  name="address"
+                  label={mergedConfig.addressLabel || 'Your Location / Address'}
+                  type="text"
+                  isTextArea={!mergedConfig.addressAsTextInput}
+                  rows={2}
+                  value={formData.address}
+                  onChange={handleChange}
+                  error={errors.address}
+                  placeholder={mergedConfig.addressPlaceholder}
+                  maxLength={FIELD_LIMITS.address}
+                  autoComplete={mergedConfig.addressAutoComplete || 'street-address'}
+                  required
+                />
+              </>
+            )}
           </div>
 
           {/* Optional notice for specific forms (e.g. CV attachment on Career page) */}

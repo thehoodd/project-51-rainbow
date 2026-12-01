@@ -24,6 +24,15 @@ export function validatePhone(phone: string): boolean {
 }
 
 /**
+ * Validates Indian mobile numbers starting with 6-9.
+ * Strips spaces/hyphens and allows an optional +91 or 91 prefix.
+ */
+export function validateIndianMobilePhone(phone: string): boolean {
+  const compact = phone.replace(/[\s-]/g, '').trim();
+  return /^(?:\+?91)?[6-9]\d{9}$/.test(compact);
+}
+
+/**
  * Validates standard email address format.
  */
 export function validateEmail(email: string): boolean {
@@ -31,11 +40,25 @@ export function validateEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
 }
 
+export interface ContactValidationOptions {
+  includeSubject?: boolean;
+  indianMobileOnly?: boolean;
+  locationLabel?: string;
+  messageLabel?: string;
+}
+
 /**
  * Validates all fields of the contact form.
  */
-export function validateContactForm(data: ContactFormData): ContactFormErrors {
+export function validateContactForm(
+  data: ContactFormData,
+  options?: ContactValidationOptions
+): ContactFormErrors {
   const errors: ContactFormErrors = {};
+  const includeSubject = options?.includeSubject !== false;
+  const indianMobileOnly = Boolean(options?.indianMobileOnly);
+  const locationName = options?.locationLabel || 'Address';
+  const messageName = options?.messageLabel || 'Message description';
 
   // First Name
   const firstName = data.firstName.trim();
@@ -59,7 +82,9 @@ export function validateContactForm(data: ContactFormData): ContactFormErrors {
     errors.phone = 'Phone number is required.';
   } else if (phone.length > FIELD_LIMITS.phone) {
     errors.phone = `Phone number can be up to ${FIELD_LIMITS.phone} characters.`;
-  } else if (!validatePhone(phone)) {
+  } else if (indianMobileOnly && !validateIndianMobilePhone(phone)) {
+    errors.phone = 'Enter a valid 10-digit Indian mobile number';
+  } else if (!indianMobileOnly && !validatePhone(phone)) {
     errors.phone = 'Please enter a valid phone number (e.g. +91 98765 43210 or 10 digits).';
   }
 
@@ -74,27 +99,29 @@ export function validateContactForm(data: ContactFormData): ContactFormErrors {
   }
 
   // Subject
-  const subject = data.subject.trim();
-  if (!subject) {
-    errors.subject = 'Subject is required.';
-  } else if (subject.length > FIELD_LIMITS.subject) {
-    errors.subject = `Subject can be up to ${FIELD_LIMITS.subject} characters.`;
+  if (includeSubject) {
+    const subject = data.subject.trim();
+    if (!subject) {
+      errors.subject = 'Subject is required.';
+    } else if (subject.length > FIELD_LIMITS.subject) {
+      errors.subject = `Subject can be up to ${FIELD_LIMITS.subject} characters.`;
+    }
   }
 
   // Description / Message
   const description = data.description.trim();
   if (!description) {
-    errors.description = 'Message description is required.';
+    errors.description = `${messageName} is required.`;
   } else if (description.length > FIELD_LIMITS.description) {
-    errors.description = `Message description can be up to ${FIELD_LIMITS.description} characters.`;
+    errors.description = `${messageName} can be up to ${FIELD_LIMITS.description} characters.`;
   }
 
-  // Address
+  // Address / Location
   const address = data.address.trim();
   if (!address) {
-    errors.address = 'Address is required.';
+    errors.address = `${locationName} is required.`;
   } else if (address.length > FIELD_LIMITS.address) {
-    errors.address = `Address can be up to ${FIELD_LIMITS.address} characters.`;
+    errors.address = `${locationName} can be up to ${FIELD_LIMITS.address} characters.`;
   }
 
   return errors;
@@ -104,7 +131,11 @@ export function validateContactForm(data: ContactFormData): ContactFormErrors {
  * Builds the plain-text WhatsApp formatted message string.
  * Supports configurable greeting line per page while defaulting to the Contact page message.
  */
-export function buildWhatsAppMessage(data: ContactFormData, greeting?: string): string {
+export function buildWhatsAppMessage(
+  data: ContactFormData,
+  greeting?: string,
+  options?: Pick<ContactValidationOptions, 'includeSubject'>
+): string {
   const fName = sanitizeInput(data.firstName);
   const lName = sanitizeInput(data.lastName);
   const phone = sanitizeInput(data.phone);
@@ -114,6 +145,21 @@ export function buildWhatsAppMessage(data: ContactFormData, greeting?: string): 
   const address = sanitizeInput(data.address);
 
   const greetingLine = greeting || "Hello 51 Rainbow! I'd like to get in touch.";
+
+  if (options?.includeSubject === false) {
+    return [
+      greetingLine,
+      '',
+      `*First Name:* ${fName}`,
+      `*Last Name:* ${lName}`,
+      `*Phone Number:* ${phone}`,
+      `*Email:* ${email}`,
+      `*Location:* ${address}`,
+      '',
+      '*Message:*',
+      description,
+    ].join('\n');
+  }
 
   return [
     greetingLine,
@@ -138,10 +184,11 @@ export function buildWhatsAppMessage(data: ContactFormData, greeting?: string): 
 export function buildWhatsAppUrl(
   data: ContactFormData,
   numberOverride?: string,
-  greetingOverride?: string
+  greetingOverride?: string,
+  options?: Pick<ContactValidationOptions, 'includeSubject'>
 ): string {
   const cleanNumber = (numberOverride || WHATSAPP_NUMBER).replace(/\D/g, '');
-  const message = buildWhatsAppMessage(data, greetingOverride);
+  const message = buildWhatsAppMessage(data, greetingOverride, options);
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }
 

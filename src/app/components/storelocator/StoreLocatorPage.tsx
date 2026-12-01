@@ -95,9 +95,6 @@ export default function StoreLocatorPage() {
         <header className={styles.hero}>
           <p className={styles.eyebrow}>Store Locator</p>
           <h1 className={styles.title}>Find 51 Rainbow Near You</h1>
-          <p className={styles.lead}>
-            Welcome to 51 Rainbow Ice Cream. From our historic roots in Surat to parlours across South Gujarat, find your nearest dessert destination here. Whether you crave our signature artisan scoops, royal faloodas, thickshakes, waffles, or famous Surti cold coco, our stores in Parvat Patiya, Varachha, Ring Road, Zampa Bazaar, Chowk Bazar, Athwa, Vesu, and surrounding regions like Bardoli, Dumas, and Kim are ready to serve you. Browse store addresses below, filter by city or pincode, and get directions for an unforgettable in-person sweet experience.
-          </p>
 
           <div className={styles.badgeRow}>
             <span className={styles.accentBadge}>

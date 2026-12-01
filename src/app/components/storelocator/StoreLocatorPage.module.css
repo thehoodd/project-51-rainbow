@@ -105,7 +105,7 @@
 
 .filterGrid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
   gap: 16px;
   align-items: end;
 }
@@ -843,7 +843,7 @@
 
 @media (max-width: 1024px) {
   .filterGrid {
-    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }
 

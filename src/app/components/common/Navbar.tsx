@@ -7,14 +7,14 @@ import { useState } from 'react';
 import styles from './Navbar.module.css';
 
 const leftNavItems = [
-  { label: 'Legacy', href: '/legacy' },
-  { label: 'Product', href: '/product' },
-  { label: 'Gallery', href: '/gallery' },
+  { label: 'Franchise', href: '/franchise' },
+  { label: 'Store Locator', href: '/storelocator' },
 ];
 
 const rightNavItems = [
-  { label: 'Franchise', href: '/franchise' },
-  { label: 'Store Locator', href: '/storelocator' },
+  { label: 'Legacy', href: '/legacy' },
+  { label: 'Product', href: '/product' },
+  { label: 'Gallery', href: '/gallery' },
 ];
 
 const mobileNavItems = [

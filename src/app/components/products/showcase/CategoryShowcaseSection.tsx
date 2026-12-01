@@ -79,7 +79,6 @@ export default function CategoryShowcaseSection({
     };
   }, []);
 
-  const collectionNumber = (index + 1).toString().padStart(2, "0");
   const bannerSrc = category.bannerImage || category.composition;
   const keywords = CATEGORY_ORBIT_KEYWORDS[category.slug] || DEFAULT_ORBIT_KEYWORDS;
   const pathId = `orbit-curve-${category.slug}`;
@@ -191,12 +190,6 @@ export default function CategoryShowcaseSection({
           <div className="editorial-text-content">
             {/* Category Eyebrow / Label */}
             <div className="editorial-label-wrapper">
-              <span className="editorial-collection-num">
-                NO. {collectionNumber}
-              </span>
-              <span className="editorial-divider" aria-hidden="true">
-                /
-              </span>
               <span className="editorial-tagline">
                 {category.tagline || "Handcrafted Special"}
               </span>

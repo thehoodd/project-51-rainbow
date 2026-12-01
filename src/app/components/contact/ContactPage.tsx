@@ -1,5 +1,6 @@
 import { ContactForm } from './ContactForm';
 import { ContactLocationCard } from './ContactLocationCard';
+import { CONTACT_FORM_CONFIG } from './forms.config';
 import { WHATSAPP_NUMBER } from './contact.config';
 import styles from './ContactPage.module.css';
 
@@ -52,7 +53,7 @@ export default function ContactPage() {
 
           {/* Right Column: Premium Contact Form */}
           <section className={styles.formColumn} aria-label="Enquiry Form">
-            <ContactForm />
+            <ContactForm config={CONTACT_FORM_CONFIG} />
           </section>
         </div>
       </div>
