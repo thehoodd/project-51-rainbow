@@ -60,7 +60,6 @@ export const VerticalMilestone: React.FC<VerticalMilestoneProps> = ({
     <div
       className={`legacy-vertical__content-slot legacy-vertical__content-slot--${alignment}`}
     >
-      <span className="legacy-vertical__index">{milestone.index}</span>
       <h2 className="legacy-vertical__heading">{milestone.heading}</h2>
       <p className="legacy-vertical__description">{milestone.description}</p>
     </div>

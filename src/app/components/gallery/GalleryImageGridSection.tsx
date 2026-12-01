@@ -90,9 +90,9 @@ export default function GalleryImageGridSection() {
       <div className={styles.heading}>
         <p className={styles.eyebrow}>A taste of the fun</p>
 
-        <h2 id="gallery-grid-title" className={styles.title}>
+        <h1 id="gallery-grid-title" className={styles.title}>
           Moments in every shade
-        </h2>
+        </h1>
 
         <p className={styles.description}>
           From first scoops to favorite flavors, here&apos;s a little look at

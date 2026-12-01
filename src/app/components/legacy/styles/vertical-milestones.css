@@ -110,17 +110,6 @@
   margin-right: auto;
 }
 
-/* Milestone Index Number badge (e.g. '01', '02') */
-.legacy-vertical__index {
-  font-family: var(--font-condensed), var(--font-recoleta-full), "Recoleta", Georgia, serif;
-  font-size: 13.5px;
-  font-weight: 800;
-  letter-spacing: 2.4px;
-  text-transform: uppercase;
-  color: #F1592B; /* Brand orange accent */
-  margin-bottom: 8px;
-}
-
 /* Bold Milestone Title (Editorial Brand Purple) */
 .legacy-vertical__heading {
   margin: 0 0 14px 0;
@@ -160,14 +149,6 @@
     transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.legacy-vertical__milestone .legacy-vertical__index {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.08s,
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
-}
-
 .legacy-vertical__milestone .legacy-vertical__heading {
   opacity: 0;
   transform: translateY(22px);
@@ -198,11 +179,6 @@
   transform: translateY(0);
 }
 
-.legacy-vertical__milestone--visible .legacy-vertical__index {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .legacy-vertical__milestone--visible .legacy-vertical__heading {
   opacity: 1;
   transform: translateY(0);
@@ -221,7 +197,6 @@
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
   .legacy-vertical__milestone .legacy-vertical__artwork-slot,
-  .legacy-vertical__milestone .legacy-vertical__index,
   .legacy-vertical__milestone .legacy-vertical__heading,
   .legacy-vertical__milestone .legacy-vertical__description,
   .legacy-vertical__milestone .legacy-vertical__center-anchor {

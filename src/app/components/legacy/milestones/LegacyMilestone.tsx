@@ -32,14 +32,6 @@ const MilestoneTextBlock: React.FC<MilestoneTextBlockProps> = ({
     }`}
     style={{ maxWidth: "var(--legacy-text-max-width)" }}
   >
-    {/* Orange milestone index */}
-    <span
-      className="text-[12px] sm:text-[13px] md:text-[14px] font-bold tracking-[0.25em] uppercase text-[#E98745] mb-1 font-condensed"
-      style={{ fontFamily: "var(--font-condensed), var(--font-recoleta-full), 'Recoleta', Georgia, serif" }}
-    >
-      {milestone.index}
-    </span>
-
     {/* Bold Heading using centralized CSS variable */}
     <h3
       className={`legacy-milestone-heading font-black tracking-tight uppercase mb-2 font-condensed transition-colors duration-300 ${
