@@ -94,7 +94,7 @@ export default function BlogsPage() {
                       src={post.coverImage}
                       alt={post.title}
                       fill
-                      sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      sizes="(max-width: 600px) 50vw, 45vw"
                       className={styles.blogImage}
                       priority={index < 4}
                     />
