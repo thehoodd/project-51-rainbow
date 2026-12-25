@@ -62,7 +62,6 @@ export default function StoreDirectory({
   const batchSize = getBatchSize(cols);
   const visibleCount = Math.min(batchCount * batchSize, stores.length);
   const remainingCount = Math.max(0, stores.length - visibleCount);
-  const nextRevealCount = Math.min(batchSize, remainingCount);
   const hasMore = remainingCount > 0;
   const previewEnd = hasMore ? Math.min(visibleCount + cols, stores.length) : visibleCount;
   const canToggle = stores.length > batchSize;
@@ -266,7 +265,7 @@ export default function StoreDirectory({
               onClick={handleShowMore}
               className={`${styles.toggleBtn} ${btnBounceKey > 0 ? styles.toggleBtnBounce : ''}`}
             >
-              <span>Show more ({nextRevealCount})</span>
+              <span>Show more</span>
               <svg
                 className={`${styles.arrowIcon} ${styles.arrowDown}`}
                 width="16"
