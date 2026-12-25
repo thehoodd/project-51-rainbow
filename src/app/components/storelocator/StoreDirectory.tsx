@@ -21,6 +21,14 @@ function getBatchSize(cols: 4 | 3 | 2): number {
   return cols === 2 ? 8 : 12;
 }
 
+const SPARKLES = [
+  { className: styles.sparkle1, char: '✦' },
+  { className: styles.sparkle2, char: '✦' },
+  { className: styles.sparkle3, char: '✦' },
+  { className: styles.sparkle4, char: '✦' },
+  { className: styles.sparkle5, char: '✦' },
+];
+
 export default function StoreDirectory({
   stores,
   heading = 'Signature Outlets Across India & USA',
@@ -29,6 +37,9 @@ export default function StoreDirectory({
 }: StoreDirectoryProps) {
   const [cols, setCols] = useState<4 | 3 | 2>(4);
   const [batchCount, setBatchCount] = useState(1);
+  const [revealStart, setRevealStart] = useState<number | null>(null);
+  const [revealWave, setRevealWave] = useState(0);
+  const [btnBounceKey, setBtnBounceKey] = useState(0);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -50,11 +61,13 @@ export default function StoreDirectory({
 
   const batchSize = getBatchSize(cols);
   const visibleCount = Math.min(batchCount * batchSize, stores.length);
-  const hasMore = visibleCount < stores.length;
+  const remainingCount = Math.max(0, stores.length - visibleCount);
+  const nextRevealCount = Math.min(batchSize, remainingCount);
+  const hasMore = remainingCount > 0;
   const previewEnd = hasMore ? Math.min(visibleCount + cols, stores.length) : visibleCount;
   const canToggle = stores.length > batchSize;
 
-  // Measure visible rows + partial preview row, and animate height smoothly on Show more
+  // Measure visible rows + full masked preview row, and smoothly grow viewport height on Show more
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
     const grid = gridRef.current;
@@ -72,25 +85,14 @@ export default function StoreDirectory({
       const children = Array.from(grid.children) as HTMLElement[];
       if (children.length < visibleCount || visibleCount <= 0) return null;
 
-      // Height up to bottom of last fully visible row
-      let visibleBottom = 0;
-      const lastRowStart = Math.max(0, visibleCount - cols);
-      for (let i = lastRowStart; i < visibleCount && i < children.length; i++) {
-        const el = children[i];
-        visibleBottom = Math.max(visibleBottom, el.offsetTop + el.offsetHeight);
-      }
-
-      // Preview row top & height
-      let previewTop = visibleBottom;
-      let previewHeight = 0;
+      let previewBottom = 0;
       for (let i = visibleCount; i < previewEnd && i < children.length; i++) {
         const el = children[i];
-        if (i === visibleCount) previewTop = el.offsetTop;
-        previewHeight = Math.max(previewHeight, el.offsetHeight);
+        previewBottom = Math.max(previewBottom, el.offsetTop + el.offsetHeight);
       }
 
-      const peek = previewHeight > 0 ? Math.min(Math.round(previewHeight * 0.62), 108) : 0;
-      return previewTop + peek;
+      if (previewBottom === 0) return null;
+      return previewBottom + 12;
     };
 
     const applyHeight = (animate: boolean) => {
@@ -107,17 +109,18 @@ export default function StoreDirectory({
         if (endHeight > startHeight) {
           viewport.style.transition = 'none';
           viewport.style.height = `${startHeight}px`;
-          void viewport.offsetHeight; // force reflow before starting 300ms height roll-down
-          viewport.style.transition = 'height 300ms cubic-bezier(0.22, 1, 0.36, 1)';
+          void viewport.offsetHeight;
+          viewport.style.transition = 'height 320ms cubic-bezier(0.22, 1, 0.36, 1)';
           viewport.style.height = `${endHeight}px`;
           lastHeightRef.current = endHeight;
 
           animTimerRef.current = window.setTimeout(() => {
+            animTimerRef.current = null;
             viewport.style.transition = '';
             if (!hasMore) {
               viewport.style.height = 'auto';
             }
-          }, 320);
+          }, 340);
           return;
         }
       }
@@ -149,16 +152,21 @@ export default function StoreDirectory({
     };
   }, [batchCount, cols, hasMore, previewEnd, visibleCount]);
 
-  // Keep current height snapshot accurate before next click
   const handleShowMore = () => {
     if (viewportRef.current) {
       lastHeightRef.current = viewportRef.current.getBoundingClientRect().height;
     }
+    setRevealStart(visibleCount);
+    setRevealWave((prev) => prev + 1);
+    setBtnBounceKey((prev) => prev + 1);
     setBatchCount((prev) => prev + 1);
   };
 
   const handleShowLess = () => {
+    setRevealStart(null);
+    setBtnBounceKey((prev) => prev + 1);
     setBatchCount(1);
+
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -188,19 +196,31 @@ export default function StoreDirectory({
           {stores.map((store, index) => {
             const isHidden = index >= previewEnd;
             const isPreview = hasMore && index >= visibleCount && index < previewEnd;
+            const isNewlyRevealed =
+              revealStart !== null &&
+              index >= revealStart &&
+              index < visibleCount;
+
+            const staggerIndex = isNewlyRevealed ? Math.min(index - revealStart, 11) : 0;
 
             const itemClasses = [
               styles.item,
               isHidden ? styles.itemHidden : '',
               isPreview ? styles.itemPreview : '',
+              isNewlyRevealed ? styles.itemPopIn : '',
             ]
               .filter(Boolean)
               .join(' ');
 
             return (
               <li
-                key={store.id}
+                key={isNewlyRevealed ? `${store.id}-w${revealWave}` : store.id}
                 className={itemClasses}
+                style={
+                  isNewlyRevealed
+                    ? ({ '--reveal-delay': `${staggerIndex * 40}ms` } as React.CSSProperties)
+                    : undefined
+                }
                 aria-hidden={isPreview || isHidden ? true : undefined}
                 inert={isPreview || isHidden ? true : undefined}
               >
@@ -230,29 +250,73 @@ export default function StoreDirectory({
             );
           })}
         </ol>
+      </div>
 
-        {hasMore && (
-          <div className={styles.fadeOverlay}>
+      {hasMore && (
+        <div className={styles.actionOverlayWrap}>
+          <div className={styles.buttonStage}>
+            {SPARKLES.map((sp, i) => (
+              <span key={i} className={`${styles.sparkle} ${sp.className}`} aria-hidden="true">
+                {sp.char}
+              </span>
+            ))}
             <button
+              key={`more-${btnBounceKey}`}
               type="button"
               onClick={handleShowMore}
-              className={styles.toggleBtn}
+              className={`${styles.toggleBtn} ${btnBounceKey > 0 ? styles.toggleBtnBounce : ''}`}
             >
-              Show more
+              <span>Show more ({nextRevealCount})</span>
+              <svg
+                className={`${styles.arrowIcon} ${styles.arrowDown}`}
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
             </button>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {canToggle && !hasMore && (
         <div className={styles.showLessWrap}>
-          <button
-            type="button"
-            onClick={handleShowLess}
-            className={styles.toggleBtn}
-          >
-            Show less
-          </button>
+          <div className={styles.buttonStage}>
+            {SPARKLES.map((sp, i) => (
+              <span key={i} className={`${styles.sparkle} ${sp.className}`} aria-hidden="true">
+                {sp.char}
+              </span>
+            ))}
+            <button
+              key={`less-${btnBounceKey}`}
+              type="button"
+              onClick={handleShowLess}
+              className={`${styles.toggleBtn} ${btnBounceKey > 0 ? styles.toggleBtnBounce : ''}`}
+            >
+              <span>Show less</span>
+              <svg
+                className={`${styles.arrowIcon} ${styles.arrowUp}`}
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 15l-6-6-6 6" />
+              </svg>
+            </button>
+          </div>
         </div>
       )}
     </section>
