@@ -113,11 +113,11 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
   // LEFT SIDE COMPOSITIONS (7 Products with Natural Depth & Overlap)
   // ==========================================================================
 
-  // 1. PRIMARY TOP-LEFT: Artisan 3-Scoop Waffle Cone with Pistachio & Strawberry
+  // 1. PRIMARY TOP-LEFT: Kesar Pista Ice Cream
   {
     id: "hero-cone-top-left",
-    src: "/images/assets/products/scoop-pistachio-strawberry-vanilla-splash.webp",
-    alt: "51 Rainbow handcrafted 3-scoop waffle cone with pistachio and strawberry splash",
+    src: "/images/51_images/Scoop/kesar pista scoop.webp",
+    alt: "Kesar Pista Ice Cream scoop in 51 Rainbow signature cup",
     left: "0.5%",
     top: "2%",
     width: "16%",
@@ -137,12 +137,12 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.1,
   },
 
-  // 2. REAR ACCENT: Fresh Fruit Cream Bowl with Berries & Fruits
+  // 2. REAR ACCENT: Fruit Salad
   // Positioned inward and nestled slightly behind the cone & falooda (5–12% overlap)
   {
     id: "hero-fruit-bowl-left",
-    src: "/images/assets/products/fresh-fruit-cream-bowl-splash.webp",
-    alt: "Fresh fruit cream bowl with strawberries, kiwi, and grapes",
+    src: "/images/51_images/milkshakes/fruit-salad.webp",
+    alt: "51 Rainbow Fruit Salad topped with pomegranate jewels and fresh fruit pieces",
     left: "18%",
     top: "10%",
     width: "13.5%",
@@ -160,12 +160,12 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.25,
   },
 
-  // 3. REAR ACCENT: Vibrant Ice Cream Tub with Festive Splashes
+  // 3. REAR ACCENT: Fresh Strawberry Tub (750ml)
   // Positioned along the outer left perimeter
   {
     id: "hero-vibrant-tub-left",
-    src: "/images/assets/products/Vibrant Ice Cream Tub Dessert Splash.webp",
-    alt: "Vibrant 51 Rainbow red ice cream tub with colorful splash",
+    src: "/images/51_images/750 ml container mockup/750Ml Ice Cream Box Png/Fresh Strawberry.webp",
+    alt: "Fresh Strawberry Ice Cream 750ml family pack tub",
     left: "1.5%",
     top: "76%",
     width: "clamp(115px, 12vw, 175px)",
@@ -176,7 +176,7 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     mobileTop: "72%",
     mobileWidth: "100px",
     rotation: -4,
-    flipX: true,
+    flipX: false,
     zIndex: 18,
     layer: "foreground",
     desktopOnly: false,
@@ -186,12 +186,12 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.35,
   },
 
-  // 4. PRIMARY MID-LEFT: Royal Rose Falooda Glass with Rose Petals & Sweet Vermicelli
+  // 4. PRIMARY MID-LEFT: Red Rose Falooda
   // Placed with comfortable breathing room below the cone
   {
     id: "hero-falooda-left",
-    src: "/images/assets/products/falooda-rose-splash.webp",
-    alt: "Royal rose falooda tall chilled glass with vivid rose syrup splash",
+    src: "/images/51_images/falooda/RED ROSE FALOODA.webp",
+    alt: "51 Rainbow Red Rose Falooda layered with rose syrup, sabja, vermicelli, and dry fruits",
     left: "8%",
     top: "38%",
     width: "13%",
@@ -208,12 +208,12 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.2,
   },
 
-  // 5. MID-LOWER ACCENT: Surti Cold Coco Mocha Glass
+  // 5. MID-LOWER ACCENT: Coco with Choco Chips
   // Tucked between falooda and mango smoothie
   {
     id: "hero-coco-left",
-    src: "/images/assets/products/coco-chocolate-mocha-splash.webp",
-    alt: "Surti cold coco glass with thick chocolate mocha splash",
+    src: "/images/51_images/coco/coco-glass-with-choco-chips-mockup.webp",
+    alt: "51 Rainbow Surti Cold Coco topped with rich chocolate chips",
     left: "24%",
     top: "70%",
     width: "14%",
@@ -230,18 +230,18 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.4,
   },
 
-  // 6. FOREGROUND LOWER-LEFT: Tropical Mango Mint Smoothie
+  // 6. FOREGROUND LOWER-LEFT: Mango Smoothie
   // Overlaps the bottom wave ribbons in front (zIndex: 16) for realistic scene depth!
   {
     id: "hero-smoothie-left",
-    src: "/images/assets/products/smoothie-mango-mint-splash.webp",
-    alt: "Tropical golden mango smoothie with fresh mint leaves and splash",
+    src: "/images/51_images/smoothies/mango-smoothie.webp",
+    alt: "51 Rainbow chilled Mango Smoothie bottle",
     left: "13%",
     top: "70%",
-    width: "13%",
+    width: "15.5%",
     tabletLeft: "5%",
     tabletTop: "52%",
-    tabletWidth: "clamp(125px, 13.5vw, 175px)",
+    tabletWidth: "clamp(120px, 13vw, 165px)",
     rotation: -3,
     flipX: false,
     zIndex: 17,
@@ -252,15 +252,15 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.15,
   },
 
-  // 7. WAVE REGION ACCENT: Chocolate Bonbons & Sweet Truffle Delights
+  // 7. WAVE REGION ACCENT: Nutella Waffle
   // Resting gently near the chocolate wave ribbon
   {
     id: "hero-bonbons-left",
-    src: "/images/assets/products/more-delights-bonbons-splash.webp",
-    alt: "51 Rainbow chocolate dessert bonbons and truffle delights",
+    src: "/images/51_images/waffle/waffle nutella.webp",
+    alt: "Crispy golden Nutella Waffle filled with rich chocolate hazelnut spread",
     left: "-2%",
     top: "55%",
-    width: "9%",
+    width: "10.5%",
     tabletLeft: "15%",
     tabletTop: "70%",
     tabletWidth: "clamp(85px, 8vw, 115px)",
@@ -279,12 +279,12 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
   // RIGHT SIDE COMPOSITIONS (8 Products with Natural Depth & Overlap)
   // ==========================================================================
 
-  // 8. PRIMARY TOP-RIGHT: Strawberry Vanilla Celebration Ice Cream Cake Slice
+  // 8. PRIMARY TOP-RIGHT: Red Velvet Cake
   // Horizontally mirrored (flipX: true) so delicious slice points toward center
   {
     id: "hero-cake-right",
-    src: "/images/assets/products/cake-strawberry-vanilla-splash.webp",
-    alt: "Layered strawberry vanilla ice cream cake with fruit drip",
+    src: "/images/51_images/cake/red velvet.webp",
+    alt: "51 Rainbow Red Velvet Ice Cream Cake",
     left: "64%",
     top: "3%",
     width: "17%",
@@ -304,12 +304,12 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.1,
   },
 
-  // 9. REAR ACCENT: Decadent Chocolate Brownie Sundae Glass
+  // 9. REAR ACCENT: Live Ice Cream
   // Tucked slightly inward and behind the cake slice (5–12% overlap)
   {
     id: "hero-brownie-sundae-right",
-    src: "/images/assets/products/Decadent Chocolate Brownie Sundae Splash.webp",
-    alt: "Decadent chocolate brownie sundae with chocolate cream swirls",
+    src: "/images/51_images/live ice cream/live-ice-cream-mockup.webp",
+    alt: "51 Rainbow Live Ice Cream rolls with strawberry topping and whipped cream",
     left: "36%",
     top: "70%",
     width: "15%",
@@ -327,12 +327,12 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.3,
   },
 
-  // 10. REAR ACCENT: Fudgy Brownie Dessert Tub with Rich Drips
+  // 10. REAR ACCENT: Chocolate Chips Brownie Tub
   // Positioned along the outer right perimeter
   {
     id: "hero-brownie-tub-right",
-    src: "/images/assets/products/brownie-dessert-splash.webp",
-    alt: "Warm gooey brownie dessert tub with chocolate fudge splash",
+    src: "/images/51_images/brownie desert/chocolate-chips-BROWNIE-TUB-MOCKUP.webp",
+    alt: "51 Rainbow Chocolate Chips Brownie Tub with warm fudge drizzle",
     left: "82%",
     top: "7%",
     width: "16%",
@@ -350,11 +350,11 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.35,
   },
 
-  // 11. PRIMARY MID-RIGHT: Gourmet Chocolate Thickshake with Brownie Chunks & Wafers
+  // 11. PRIMARY MID-RIGHT: Nutella Thickshake
   {
     id: "hero-thickshake-right",
-    src: "/images/assets/products/thickshake-chocolate-splash.webp",
-    alt: "Loaded chocolate thickshake with brownie chunks and wafer sticks",
+    src: "/images/51_images/Thickshake/nutella-thickshake.webp",
+    alt: "51 Rainbow Nutella Thickshake topped with rich hazelnut chocolate swirls",
     left: "87%",
     top: "62%",
     width: "13%",
@@ -371,12 +371,12 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.2,
   },
 
-  // 12. MID-LOWER ACCENT: Chilled Vanilla Milkshake with Cream Swirls
+  // 12. MID-LOWER ACCENT: Cookies Cream Thickshake
   // Positioned beside the thickshake and sundae
   {
     id: "hero-milkshake-right",
-    src: "/images/assets/products/milkshake-vanilla-cream-splash.webp",
-    alt: "Chilled vanilla cream milkshake with rich velvety splash",
+    src: "/images/51_images/Thickshake/cookies cream-thickshake.webp",
+    alt: "51 Rainbow Cookies Cream Thickshake topped with Oreo cookie crumbles",
     left: "80%",
     top: "33%",
     width: "13%",
@@ -393,18 +393,18 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.45,
   },
 
-  // 13. FOREGROUND LOWER-RIGHT: Signature Chocolate Caramel Sundae with Fudge Drip
+  // 13. FOREGROUND LOWER-RIGHT: Hungama Sundae
   // Overlaps the bottom wave ribbons in front (zIndex: 16) for realistic scene depth!
   {
     id: "hero-sundae-right",
-    src: "/images/assets/products/sundae-chocolate-caramel-splash.webp",
-    alt: "Towering chocolate caramel sundae bowl with cherries and chocolate chips",
+    src: "/images/51_images/sundaes/Hungama-Sundae.webp",
+    alt: "51 Rainbow Hungama Sundae loaded with multi-flavor scoops, nuts, and sauces",
     left: "66%",
     top: "64%",
     width: "14%",
     tabletLeft: "74%",
-    tabletTop: "52%",
-    tabletWidth: "clamp(130px, 14vw, 185px)",
+    tabletTop: "56%",
+    tabletWidth: "clamp(108px, 12vw, 150px)",
     rotation: 3,
     flipX: false,
     zIndex: 17,
@@ -415,12 +415,12 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.15,
   },
 
-  // 14. WAVE REGION ACCENT: Live Stone Marble Cold Ice Cream Bowl
+  // 14. WAVE REGION ACCENT: Mango Cream
   // Resting into the bottom wave ribbons
   {
     id: "hero-live-bowl-right",
-    src: "/images/assets/products/live-ice-cream-bowl-splash.webp",
-    alt: "Live marble stone ice cream bowl with crunchy waffle stick",
+    src: "/images/51_images/fresh cream/mango-cream.webp",
+    alt: "51 Rainbow Fresh Mango Cream bowl topped with juicy mango cubes",
     left: "53%",
     top: "72%",
     width: "12%",
@@ -438,12 +438,12 @@ export const PRODUCTS_HERO_CONFIG: ProductPlacementConfig[] = [
     animationDelay: 0.5,
   },
 
-  // 15. LOWER-RIGHT CORNER ACCENT: 750ml Family Party Tub
+  // 15. LOWER-RIGHT CORNER ACCENT: Rajbhog Ice Cream
   // Tucked along the bottom-right corner in the wave landscape
   {
     id: "hero-family-tub-right",
-    src: "/images/assets/products/family-tub-splash.webp",
-    alt: "51 Rainbow 750ml family ice cream tub with scoop splash",
+    src: "/images/51_images/Scoop/rajbhog scoop.webp",
+    alt: "51 Rainbow Rajbhog Ice Cream scoop garnished with saffron and dry fruits",
     left: "77%",
     top: "70%",
     width: "11%",
