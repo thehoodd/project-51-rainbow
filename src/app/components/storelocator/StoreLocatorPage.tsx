@@ -9,9 +9,10 @@ export default function StoreLocatorPage() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: '51 Rainbow Ice Cream Outlets',
-    description: 'Complete directory of 51 Rainbow Ice Cream parlour locations in Surat and South Gujarat.',
+    description: 'Complete directory of 51 Rainbow Ice Cream parlour locations across India and the USA.',
     numberOfItems: STORES.length,
     itemListElement: STORES.map((store, index) => {
+      const addressCountry = store.country.toLowerCase() === 'united states' ? 'US' : 'IN';
       const item: Record<string, unknown> = {
         '@type': 'IceCreamShop',
         '@id': `https://51rainbow.com/storelocator#${store.slug}`,
@@ -22,10 +23,14 @@ export default function StoreLocatorPage() {
           addressLocality: store.city,
           addressRegion: store.state,
           postalCode: store.pincode,
-          addressCountry: 'IN',
+          addressCountry,
         },
         url: store.googleMapsQueryUrl,
       };
+
+      if (store.phone) {
+        item.telephone = store.phone;
+      }
 
       if (store.verified) {
         item.geo = {
@@ -99,7 +104,7 @@ export default function StoreLocatorPage() {
           <div className={styles.badgeRow}>
             <span className={styles.accentBadge}>
               <span className={styles.accentBadgeDiamond} aria-hidden="true">✦</span>
-              15 Outlets in South Gujarat
+              {STORES.length} Outlets across India &amp; USA
             </span>
             <span className={styles.accentBadge}>
               <span className={styles.accentBadgeDiamond} aria-hidden="true">✦</span>
@@ -121,7 +126,7 @@ export default function StoreLocatorPage() {
           aria-labelledby="crawlable-stores-title"
         >
           <h2 id="crawlable-stores-title" className={styles.crawlableHeading}>
-            Signature Outlets Across Surat & South Gujarat
+            Signature Outlets Across India &amp; USA
           </h2>
           <p className={styles.crawlableIntro}>
             Browse our full parlour directory with complete street addresses and pincodes for easy reference.
@@ -134,7 +139,15 @@ export default function StoreLocatorPage() {
                   {store.name} — {store.area}
                 </h3>
                 <p className={styles.crawlableItemAddress}>{store.address}</p>
-                <div style={{ marginTop: '8px' }}>
+                <div className={styles.crawlableItemLinks}>
+                  {store.phone && (
+                    <a
+                      href={`tel:${store.phone.replace(/\s+/g, '')}`}
+                      className={styles.phoneLink}
+                    >
+                      {store.phone}
+                    </a>
+                  )}
                   <a
                     href={store.googleMapsQueryUrl}
                     target="_blank"

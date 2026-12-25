@@ -26,10 +26,23 @@ const DynamicHomeMapInner = dynamic(() => import('./HomeMapInner'), {
 export default function SuratMapSection() {
   const [selectedStoreId, setSelectedStoreId] = useState<string | null>(null);
 
+  const homeStores = useMemo(
+    () =>
+      STORES.filter(
+        (s) => s.state === 'Gujarat' || s.country.toLowerCase() === 'united states'
+      ),
+    []
+  );
+
+  const homeVerifiedCount = useMemo(
+    () => homeStores.filter((s) => s.verified).length,
+    [homeStores]
+  );
+
   const selectedStore = useMemo(() => {
     if (!selectedStoreId) return null;
-    return STORES.find((s) => s.id === selectedStoreId) || null;
-  }, [selectedStoreId]);
+    return homeStores.find((s) => s.id === selectedStoreId) || null;
+  }, [selectedStoreId, homeStores]);
 
   const handleSelectStore = useCallback((store: Store) => {
     setSelectedStoreId(store.id);
@@ -52,7 +65,7 @@ export default function SuratMapSection() {
           Follow the <span>Rainbow.</span>
         </h2>
         <p className={styles.subtitle}>
-          Your favourite treats. Your next sweet stop — 16 parlours across Surat, South Gujarat & Texas.
+          Your favourite treats. Your next sweet stop — {homeStores.length} parlours across Gujarat &amp; Texas.
         </p>
       </header>
 
@@ -66,10 +79,10 @@ export default function SuratMapSection() {
             onClick={handleResetView}
             className={`${styles.navPill} ${!selectedStoreId ? styles.navPillActive : ''}`}
           >
-            <span aria-hidden="true"></span> All Outlets ({STORES.length})
+            <span aria-hidden="true"></span> All Outlets ({homeStores.length})
           </button>
 
-          {STORES.map((store) => {
+          {homeStores.map((store) => {
             const isSelected = selectedStoreId === store.id;
             const isUSA = store.country.toLowerCase() === 'united states';
 
@@ -96,7 +109,7 @@ export default function SuratMapSection() {
           <div className={styles.statusIndicator}>
             <span className={styles.liveDot} aria-hidden="true" />
             <span className={styles.statusLabel}>
-              {selectedStore ? selectedStore.name : '16 Verified Locations'}
+              {selectedStore ? selectedStore.name : `${homeVerifiedCount} Verified Locations`}
             </span>
           </div>
 
@@ -109,7 +122,7 @@ export default function SuratMapSection() {
         {/* Dynamic Leaflet Map with Google Maps tiles */}
         <div className={styles.mapViewport}>
           <DynamicHomeMapInner
-            stores={STORES}
+            stores={homeStores}
             selectedStore={selectedStore}
             onSelectStore={handleSelectStore}
           />
@@ -149,7 +162,7 @@ export default function SuratMapSection() {
       <div className={styles.statsPillRow}>
         <span className={styles.statPill}>
           <span className={styles.statPillDiamond} aria-hidden="true">✦</span>
-          16 Verified Outlets
+          {homeVerifiedCount} Verified Outlets
         </span>
         <span className={styles.statPill}>
           <span className={styles.statPillDiamond} aria-hidden="true">✦</span>
@@ -164,7 +177,7 @@ export default function SuratMapSection() {
       {/* Primary CTA Button */}
       <div className={styles.buttonWrapper}>
         <Link href="/storelocator" className={styles.button}>
-          <span>View All 16 Stores in Store Locator</span>
+          <span>View All {STORES.length} Stores in Store Locator</span>
           <span className={styles.buttonArrow} aria-hidden="true">→</span>
         </Link>
       </div>

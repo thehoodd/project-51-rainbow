@@ -86,6 +86,19 @@ export function StoreList({
                 <span className={styles.stateValue}>· {store.state}</span>
               </div>
 
+              {/* Phone (when available) */}
+              {store.phone && (
+                <div className={styles.phoneRow}>
+                  <span className={styles.phoneLabel}>Phone:</span>
+                  <a
+                    href={`tel:${store.phone.replace(/\s+/g, '')}`}
+                    className={styles.phoneLink}
+                  >
+                    {store.phone}
+                  </a>
+                </div>
+              )}
+
               {/* Actions Row */}
               <div className={styles.cardActionsRow}>
                 {store.verified ? (

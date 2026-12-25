@@ -51,6 +51,12 @@ export function StoreLocator({ initialStores }: StoreLocatorProps) {
     }
   }, []);
 
+  // Update filters and clear selection so map bounds re-fit the filtered results
+  const handleCriteriaChange = useCallback((nextCriteria: StoreFilterCriteria) => {
+    setCriteria(nextCriteria);
+    setSelectedStoreId(null);
+  }, []);
+
   // Reset filters
   const handleResetFilters = useCallback(() => {
     setCriteria({
@@ -67,7 +73,7 @@ export function StoreLocator({ initialStores }: StoreLocatorProps) {
       {/* Top Filter Bar */}
       <StoreFilters
         criteria={criteria}
-        onChange={setCriteria}
+        onChange={handleCriteriaChange}
         onReset={handleResetFilters}
         countries={countries}
         states={states}
