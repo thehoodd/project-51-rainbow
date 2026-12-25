@@ -18,20 +18,20 @@ export const metadata: Metadata = {
   },
 };
 
-const CATEGORY_SOFT_TINTS: Record<string, string> = {
-  scoop: '#FFF4E8',
-  falooda: '#FDF0F4',
-  thickshakes: '#FEF8E4',
-  sundaes: '#F5EFFC',
-  cakes: '#FEF0F3',
-  waffles: '#EEF8FD',
-  'brownie-desserts': '#F2F8EE',
-  coco: '#FBF1F3',
-  smoothies: '#FFF6E3',
-  'fresh-cream': '#F5EFFC',
-  milkshakes: '#EDF7FC',
-  'live-ice-cream': '#F1F9F0',
-  'party-tubs': '#FFF5E6',
+const CATEGORY_SOFT_TINTS: Record<string, { sectionBg: string; archFill: string }> = {
+  scoop: { sectionBg: '#FFF4E8', archFill: '#FFE2C7' },
+  falooda: { sectionBg: '#FDF0F4', archFill: '#FAD7E3' },
+  thickshakes: { sectionBg: '#FEF8E4', archFill: '#FCECB8' },
+  sundaes: { sectionBg: '#F5EFFC', archFill: '#E6D6F9' },
+  cakes: { sectionBg: '#FEF0F3', archFill: '#FAD7DF' },
+  waffles: { sectionBg: '#EEF8FD', archFill: '#D4ECFA' },
+  'brownie-desserts': { sectionBg: '#F2F8EE', archFill: '#DCEDD2' },
+  coco: { sectionBg: '#FBF1F3', archFill: '#F2D8DD' },
+  smoothies: { sectionBg: '#FFF6E3', archFill: '#FDE7BC' },
+  'fresh-cream': { sectionBg: '#F5EFFC', archFill: '#E6D6F9' },
+  milkshakes: { sectionBg: '#EDF7FC', archFill: '#D2ECFA' },
+  'live-ice-cream': { sectionBg: '#F1F9F0', archFill: '#D6EED3' },
+  'party-tubs': { sectionBg: '#FFF5E6', archFill: '#FCE2BF' },
 };
 
 const HERO_FLOATING_IDS = [
@@ -64,11 +64,18 @@ const PRODUCTS_V2_FAQS: FaqItem[] = [
 ];
 
 export default function ProductsV2Page() {
-  const groups: CategoryGroup[] = CATEGORIES.map((category) => ({
-    category,
-    products: getProductsByCategory(category.slug),
-    tintBg: CATEGORY_SOFT_TINTS[category.slug] ?? '#FFF8EE',
-  }));
+  const groups: CategoryGroup[] = CATEGORIES.map((category) => {
+    const palette = CATEGORY_SOFT_TINTS[category.slug] ?? {
+      sectionBg: '#FFF8EE',
+      archFill: '#F6E9D5',
+    };
+    return {
+      category,
+      products: getProductsByCategory(category.slug),
+      tintBg: palette.sectionBg,
+      archFillColor: palette.archFill,
+    };
+  });
 
   const initialSpotlight =
     PRODUCTS.find((p) => p.slug === 'kesar-pista-ice-cream') ?? PRODUCTS[0];

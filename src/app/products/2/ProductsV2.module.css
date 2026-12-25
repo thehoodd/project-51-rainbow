@@ -1,6 +1,6 @@
 /* ==========================================================================
    51 RAINBOW — /products/2 (Isolated v2 Products Experience)
-   Playful, Fresh, Gen-Z Editorial Design
+   Interactive, Playful, Gen-Z Editorial Design
    Palette: #FFFCEE | #F1592B | #6D5686 | #F6E9D5 | #281E19
    ========================================================================== */
 
@@ -12,7 +12,7 @@
   --v2-purple: #6D5686;
   --v2-sand: #F6E9D5;
   --v2-ink: #281E19;
-  --v2-ink-muted: #6E5D53;
+  --v2-ink-muted: #5C4B42;
 
   position: relative;
   width: 100%;
@@ -37,12 +37,34 @@
 }
 
 /* ==========================================================================
-   1. HERO: "What's your scoop today?"
+   TOP SCROLL PROGRESS BAR (GPU scaleX only)
+   ========================================================================== */
+.scrollProgressTrack {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: rgba(246, 233, 213, 0.45);
+  z-index: 120;
+  pointer-events: none;
+}
+
+.scrollProgressFill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--v2-orange) 0%, var(--v2-purple) 100%);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   1. HERO: "What's your scoop today?" + FLAVOUR SPIN
    ========================================================================== */
 .hero {
   position: relative;
   width: 100%;
-  padding: clamp(24px, 3.5vw, 48px) 0 0;
+  padding: clamp(28px, 4vw, 56px) 0 0;
   background:
     radial-gradient(circle at 80% 35%, rgba(241, 89, 43, 0.1) 0%, transparent 45%),
     radial-gradient(circle at 18% 20%, rgba(109, 86, 134, 0.1) 0%, transparent 42%),
@@ -54,7 +76,7 @@
   position: relative;
   max-width: 1320px;
   margin: 0 auto;
-  padding: 0 clamp(16px, 4vw, 48px) clamp(32px, 4vw, 52px);
+  padding: 0 clamp(16px, 4vw, 48px) clamp(36px, 4.5vw, 58px);
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
@@ -92,7 +114,7 @@
 }
 
 .heroTitle {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: clamp(40px, 5.4vw, 74px);
   font-weight: 900;
   line-height: 0.98;
@@ -105,10 +127,10 @@
 }
 
 .heroSubtitle {
-  margin: 0 0 24px;
+  margin: 0 0 26px;
   max-width: 500px;
   font-size: clamp(15.5px, 1.3vw, 18.5px);
-  line-height: 1.55;
+  line-height: 1.58;
   color: var(--v2-ink-muted);
 }
 
@@ -152,6 +174,23 @@
   outline-offset: 3px;
 }
 
+.spinIcon {
+  display: inline-block;
+}
+
+.surpriseBtnSpinning .spinIcon {
+  animation: iconSpin 520ms linear infinite;
+}
+
+@keyframes iconSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .jumpBtn {
   display: inline-flex;
   align-items: center;
@@ -180,34 +219,99 @@
   outline-offset: 3px;
 }
 
-/* Right Column: Spotlight Stage with Organic Shape + 3 Gentle Floaters */
+/* Right Column: Morphing Tinted Blob + Spotlight + 3 Interactive Floaters */
 .heroStageCol {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: clamp(290px, 34vw, 440px);
+  min-height: clamp(300px, 35vw, 450px);
 }
 
 .organicStage {
   position: relative;
-  width: min(100%, 420px);
+  width: min(100%, 430px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(18px, 2.5vw, 28px) clamp(16px, 2.5vw, 26px) 20px;
+  padding: clamp(20px, 2.5vw, 30px) clamp(18px, 2.5vw, 28px) 22px;
 }
 
 .organicBlob {
   position: absolute;
-  inset: 6% 4% 12%;
-  background: linear-gradient(145deg, #FCE3D2 0%, var(--v2-sand) 58%, #EDE3F7 100%);
+  inset: 5% 4% 12%;
+  background-color: var(--stage-tint, #FFE2C7);
   border-radius: 58% 42% 48% 52% / 44% 55% 45% 56%;
   border: 2px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 22px 48px rgba(109, 86, 134, 0.14);
   z-index: 0;
+  transform: rotate(0deg) scale(1);
+  transition:
+    background-color 420ms ease,
+    border-radius 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: blobBreathe 7s ease-in-out infinite;
+}
+
+.organicBlobAlt1 {
+  border-radius: 44% 56% 58% 42% / 54% 40% 60% 46%;
+  transform: rotate(5deg) scale(1.03, 0.98);
+}
+
+.organicBlobAlt2 {
+  border-radius: 52% 48% 40% 60% / 42% 58% 44% 56%;
+  transform: rotate(-4deg) scale(0.98, 1.03);
+}
+
+@keyframes blobBreathe {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.025, 0.985) rotate(2deg);
+  }
+}
+
+/* One main animation at a time: pause idle float/breathe while spinning */
+.heroSpinning .organicBlob,
+.heroSpinning .floatingMiniBtn {
+  animation-play-state: paused !important;
+}
+
+/* Sprinkle burst on Spin landing (transform + opacity only) */
+.sprinkleBurst {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sprinkleDot {
+  position: absolute;
+  width: 12px;
+  height: 6px;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: sprinkleFly 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sprinkleFly {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sx), var(--sy), 0) scale(1.1) rotate(var(--srot));
+  }
 }
 
 .spotlightFrame {
@@ -220,13 +324,28 @@
   justify-content: center;
 }
 
+.spotlightFlick {
+  animation: spinFlick 80ms ease-out;
+}
+
+@keyframes spinFlick {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.95) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
 .spotlightBounce {
   animation: spotlightPop 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes spotlightPop {
   0% {
-    opacity: 0.4;
+    opacity: 0.5;
     transform: scale(0.84) rotate(-4deg);
   }
   65% {
@@ -277,21 +396,50 @@
   line-height: 1.2;
 }
 
-/* 3 Small Floating Accent Products */
-.floatingMini {
+/* 3 Small Floating Interactive Accent Buttons with Desktop Mouse Parallax */
+.floatingParallaxWrap {
   position: absolute;
   z-index: 4;
-  width: clamp(64px, 7vw, 92px);
-  height: clamp(64px, 7vw, 92px);
+  transform: translate3d(
+    calc(var(--hero-mx, 0) * var(--depth, 12px)),
+    calc(var(--hero-my, 0) * var(--depth, 12px)),
+    0
+  );
+  transition: transform 220ms ease-out;
+}
+
+.floatingMiniBtn {
+  width: clamp(66px, 7.2vw, 94px);
+  height: clamp(66px, 7.2vw, 94px);
+  min-width: 44px;
+  min-height: 44px;
   padding: 6px;
   border-radius: 24px;
-  background-color: rgba(255, 253, 248, 0.92);
+  background-color: rgba(255, 253, 248, 0.94);
   border: 1.5px solid var(--v2-sand);
   box-shadow: 0 10px 24px rgba(40, 30, 25, 0.1);
-  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  transition: transform 200ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.floatingParallaxWrap:hover .floatingMiniBtn,
+.floatingMiniBtn:focus-visible {
+  animation-play-state: paused !important;
+  border-color: var(--v2-orange);
+  box-shadow: 0 14px 28px rgba(241, 89, 43, 0.22);
+}
+
+.floatingMiniBtn:focus-visible {
+  outline: 3px solid var(--v2-orange);
+  outline-offset: 2px;
+}
+
+.floatingMiniActive {
+  border-color: var(--v2-orange);
+  box-shadow: 0 0 0 3px rgba(241, 89, 43, 0.2);
 }
 
 .floatingMiniImg {
@@ -303,18 +451,27 @@
 .floatingOne {
   top: 4%;
   left: 0;
+}
+
+.floatingOne .floatingMiniBtn {
   animation: gentleFloatA 4.8s ease-in-out infinite;
 }
 
 .floatingTwo {
   top: 8%;
   right: 0;
+}
+
+.floatingTwo .floatingMiniBtn {
   animation: gentleFloatB 5.6s ease-in-out infinite;
 }
 
 .floatingThree {
   bottom: 14%;
   left: 2%;
+}
+
+.floatingThree .floatingMiniBtn {
   animation: gentleFloatC 5.2s ease-in-out infinite;
 }
 
@@ -323,7 +480,7 @@
     transform: translateY(0) rotate(-6deg);
   }
   50% {
-    transform: translateY(-10px) rotate(-2deg);
+    transform: translateY(-9px) rotate(-2deg);
   }
 }
 
@@ -332,7 +489,7 @@
     transform: translateY(0) rotate(6deg);
   }
   50% {
-    transform: translateY(9px) rotate(10deg);
+    transform: translateY(8px) rotate(10deg);
   }
 }
 
@@ -341,17 +498,16 @@
     transform: translateY(0) rotate(4deg);
   }
   50% {
-    transform: translateY(-8px) rotate(-2deg);
+    transform: translateY(-7px) rotate(-2deg);
   }
 }
 
-/* Slim Scrolling Category Ribbon along bottom of hero */
+/* Slim Scrolling Category Ribbon */
 .heroRibbon {
   width: 100%;
   background-color: var(--v2-purple);
   color: #FFFCEE;
   border-top: 2px solid rgba(255, 255, 255, 0.25);
-  border-bottom: 2px solid rgba(40, 30, 25, 0.08);
   padding: 11px 0;
   overflow: hidden;
 }
@@ -395,7 +551,126 @@
 }
 
 /* ==========================================================================
-   2. STICKY CATEGORY BAR + SEARCH
+   2. "PICK YOUR MOOD" FILTER CHIPS
+   ========================================================================== */
+.moodSection {
+  width: 100%;
+  background-color: var(--v2-cream);
+  padding: clamp(22px, 3vw, 34px) clamp(14px, 3.5vw, 40px) clamp(16px, 2vw, 24px);
+}
+
+.moodInner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 16px 20px;
+  border-radius: 26px;
+  background-color: var(--v2-cream-card);
+  border: 1.5px solid var(--v2-sand);
+  box-shadow: 0 8px 24px rgba(40, 30, 25, 0.04);
+}
+
+.moodHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.moodTitle {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 900;
+  color: var(--v2-purple);
+  line-height: 1.15;
+}
+
+.moodStatus {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--v2-ink-muted);
+  font-weight: 600;
+}
+
+.moodChipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.moodChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--v2-sand);
+  background-color: #FFFFFF;
+  color: var(--v2-ink);
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.moodChip:hover {
+  border-color: var(--v2-orange);
+  transform: translateY(-2px);
+}
+
+.moodChip:focus-visible {
+  outline: 3px solid var(--v2-orange);
+  outline-offset: 2px;
+}
+
+.moodChipActive {
+  background-color: var(--v2-purple);
+  border-color: var(--v2-purple);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(109, 86, 134, 0.25);
+}
+
+.moodDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.moodResetBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--v2-orange);
+  background-color: #FFF2ED;
+  color: var(--v2-orange);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.moodResetBtn:hover {
+  background-color: var(--v2-orange);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.moodResetBtn:focus-visible {
+  outline: 3px solid var(--v2-purple);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   3. STICKY CATEGORY BAR + SEARCH
    ========================================================================== */
 .stickyBarWrap {
   position: sticky;
@@ -448,11 +723,7 @@
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    transform 160ms ease,
-    border-color 160ms ease,
-    background-color 160ms ease,
-    color 160ms ease;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 
 .catThumbBtn:hover {
@@ -461,7 +732,7 @@
 }
 
 .catThumbBtn:focus-visible {
-  outline: 2px solid var(--v2-orange);
+  outline: 3px solid var(--v2-orange);
   outline-offset: 2px;
 }
 
@@ -494,7 +765,6 @@
   object-fit: contain;
 }
 
-/* Search Box */
 .searchWrap {
   position: relative;
   flex: 0 0 clamp(200px, 22vw, 270px);
@@ -514,7 +784,7 @@
 .searchInput {
   width: 100%;
   min-height: 44px;
-  padding: 9px 36px 9px 38px;
+  padding: 9px 40px 9px 38px;
   border-radius: 9999px;
   border: 1.5px solid var(--v2-sand);
   background-color: #FFFFFF;
@@ -528,7 +798,7 @@
 
 .searchInput::placeholder {
   color: var(--v2-ink-muted);
-  opacity: 0.78;
+  opacity: 0.8;
 }
 
 .searchInput:focus {
@@ -538,14 +808,14 @@
 
 .searchClear {
   position: absolute;
-  right: 8px;
-  width: 28px;
-  height: 28px;
+  right: 6px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: none;
   background-color: var(--v2-sand);
   color: var(--v2-ink);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
   display: flex;
@@ -559,22 +829,38 @@
 }
 
 /* ==========================================================================
-   3. CATEGORY SECTIONS & PRODUCT ARCH CARDS
+   4. WAVY DIVIDERS + CATEGORY SECTIONS + ARCH CARDS + FAVOURITES
    ========================================================================== */
-.catalogContainer {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: clamp(24px, 3vw, 42px) clamp(14px, 3.5vw, 40px) clamp(40px, 5vw, 64px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(24px, 3.2vw, 38px);
+.catalogOuter {
+  width: 100%;
+  padding-top: 8px;
+}
+
+.waveDividerWrap {
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.waveDividerSvg {
+  display: block;
+  width: 100%;
+  height: clamp(22px, 3vw, 44px);
+}
+
+.waveDividerFlipped {
+  transform: scaleX(-1);
 }
 
 .categorySection {
-  border-radius: clamp(24px, 3vw, 36px);
-  padding: clamp(22px, 3.5vw, 42px) clamp(16px, 3vw, 36px);
-  border: 1.5px solid rgba(40, 30, 25, 0.06);
+  width: 100%;
+  padding: clamp(28px, 4.5vw, 56px) clamp(14px, 3.5vw, 40px) clamp(36px, 5vw, 64px);
   scroll-margin-top: 205px;
+}
+
+.categoryInner {
+  max-width: 1320px;
+  margin: 0 auto;
 }
 
 .categoryHeader {
@@ -583,39 +869,39 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px 20px;
-  margin-bottom: clamp(20px, 2.5vw, 30px);
+  margin-bottom: clamp(24px, 3vw, 36px);
 }
 
 .categoryTitleGroup {
-  max-width: 680px;
+  max-width: 720px;
 }
 
 .categoryCountPill {
   display: inline-block;
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 9999px;
   background-color: #FFFFFF;
-  border: 1px solid rgba(109, 86, 134, 0.22);
+  border: 1px solid rgba(109, 86, 134, 0.24);
   color: var(--v2-purple);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .categoryTitle {
-  margin: 0 0 6px;
-  font-size: clamp(26px, 3vw, 38px);
+  margin: 0 0 8px;
+  font-size: clamp(30px, 3.4vw, 44px);
   font-weight: 900;
-  line-height: 1.08;
+  line-height: 1.06;
   color: var(--v2-purple);
 }
 
 .categorySubtitle {
   margin: 0;
-  font-size: clamp(14px, 1.15vw, 16px);
-  line-height: 1.5;
+  font-size: clamp(14.5px, 1.2vw, 16.5px);
+  line-height: 1.55;
   color: var(--v2-ink-muted);
 }
 
@@ -623,26 +909,31 @@
 .productGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 24px);
+  gap: clamp(14px, 2.2vw, 26px);
 }
 
-/* SSR-safe initial 2-row clamp when collapsed */
 .productGridCollapsed > .productGridCell:nth-child(n + 9) {
   display: none;
 }
 
 .productGridCell {
   min-width: 0;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.categoryEntered .cardStaggerIn {
+  animation: cardStagger 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .cardReveal {
-  animation: cardEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cardStagger 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
 }
 
-@keyframes cardEnter {
+@keyframes cardStagger {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.96);
+    transform: translateY(16px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -650,40 +941,31 @@
   }
 }
 
-.productCard {
+.productCardWrap {
+  position: relative;
   width: 100%;
   height: 100%;
-  padding: 12px 10px 16px;
-  border-radius: 24px;
-  border: 1.5px solid rgba(246, 233, 213, 0.9);
+  border-radius: 26px;
+  border: 1.5px solid rgba(246, 233, 213, 0.95);
   background-color: var(--v2-cream-card);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(40, 30, 25, 0.05);
   transition:
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 220ms ease,
-    box-shadow 220ms ease;
+    box-shadow 240ms ease;
 }
 
-.productCard:hover {
+.productCardWrap:hover {
   border-color: var(--v2-orange);
-  box-shadow: 0 14px 30px rgba(241, 89, 43, 0.14);
+  box-shadow: 0 4px 10px rgba(241, 89, 43, 0.14);
 }
 
-.productGridCell:nth-child(odd) .productCard:hover {
-  transform: translateY(-6px) rotate(-1.5deg);
+.productGridCell:nth-child(odd) .productCardWrap:hover {
+  transform: translateY(-7px) rotate(-1.2deg);
 }
 
-.productGridCell:nth-child(even) .productCard:hover {
-  transform: translateY(-6px) rotate(1.5deg);
-}
-
-.productCard:focus-visible {
-  outline: 3px solid var(--v2-orange);
-  outline-offset: 2px;
+.productGridCell:nth-child(even) .productCardWrap:hover {
+  transform: translateY(-7px) rotate(1.2deg);
 }
 
 .productCardHighlight {
@@ -704,7 +986,25 @@
   }
 }
 
-/* Product Arch Stage */
+.productCardBtn {
+  width: 100%;
+  height: 100%;
+  padding: 12px 10px 18px;
+  border-radius: 26px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.productCardBtn:focus-visible {
+  outline: 3px solid var(--v2-orange);
+  outline-offset: 2px;
+}
+
 .productArch {
   position: relative;
   width: 100%;
@@ -714,36 +1014,111 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 14px;
   margin-bottom: 12px;
   overflow: hidden;
 }
 
+/* Opacity-only tint fill overlay on hover */
+.productArchFill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--cat-arch-fill, #FFE2C7);
+  opacity: 0;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+.productCardWrap:hover .productArchFill,
+.productCardBtn:focus-visible .productArchFill {
+  opacity: 1;
+}
+
 .productCardImg {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 12px 18px rgba(40, 30, 25, 0.16));
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
 }
 
-.productCard:hover .productCardImg {
-  transform: scale(1.05);
+/* On hover: product lifts, its shadow shrinks, arch fills with category tint */
+.productCardWrap:hover .productCardImg,
+.productCardBtn:focus-visible .productCardImg {
+  transform: translateY(-6px) scale(1.06);
+  filter: drop-shadow(0 5px 8px rgba(40, 30, 25, 0.1));
 }
 
 .productCardName {
   margin: 0;
-  font-size: clamp(14px, 1.1vw, 16px);
+  padding: 0 4px;
+  font-size: clamp(14.5px, 1.15vw, 16.5px);
   font-weight: 800;
-  line-height: 1.28;
+  line-height: 1.3;
   color: var(--v2-ink);
   overflow-wrap: break-word;
+}
+
+/* Heart Favourite Button (>= 44x44 touch target, top-right corner of card) */
+.heartBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--v2-sand);
+  background-color: rgba(255, 253, 248, 0.94);
+  color: var(--v2-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(40, 30, 25, 0.08);
+  transition: transform 180ms ease, border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.heartBtn:hover {
+  border-color: var(--v2-orange);
+  color: var(--v2-orange);
+  transform: scale(1.08);
+}
+
+.heartBtn:focus-visible {
+  outline: 3px solid var(--v2-orange);
+  outline-offset: 2px;
+}
+
+.heartBtnActive {
+  background-color: #FFF2ED;
+  border-color: var(--v2-orange);
+  color: var(--v2-orange);
+}
+
+.heartBtnPop {
+  animation: heartPop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 /* Show More / Show Less Button */
 .sectionFooter {
   display: flex;
   justify-content: center;
-  margin-top: clamp(20px, 2.5vw, 28px);
+  margin-top: clamp(22px, 3vw, 32px);
 }
 
 .showToggleBtn {
@@ -751,8 +1126,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 10px 26px;
+  min-height: 46px;
+  padding: 11px 28px;
   border-radius: 9999px;
   border: 1.5px solid var(--v2-orange);
   background-color: var(--v2-orange);
@@ -775,7 +1150,12 @@
   outline-offset: 3px;
 }
 
-/* Empty Search State */
+.emptySearchWrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px clamp(14px, 3.5vw, 40px) 48px;
+}
+
 .emptySearch {
   border-radius: 28px;
   background-color: var(--v2-cream-card);
@@ -798,18 +1178,18 @@
 }
 
 /* ==========================================================================
-   4. QUICK VIEW MODAL (Desktop Dialog / Mobile Bottom Sheet)
+   5. QUICK VIEW MODAL (Next/Prev + Swipe + 3 Related)
    ========================================================================== */
 .quickViewBackdrop {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background-color: rgba(40, 30, 25, 0.52);
+  background-color: rgba(40, 30, 25, 0.54);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 18px;
   animation: qvFadeIn 180ms ease-out;
 }
 
@@ -825,14 +1205,14 @@
 .quickViewCard {
   position: relative;
   width: 100%;
-  max-width: 520px;
-  max-height: 90vh;
+  max-width: 580px;
+  max-height: 92vh;
   overflow-y: auto;
   border-radius: 30px;
   background-color: var(--v2-cream);
   border: 2px solid var(--v2-sand);
   box-shadow: 0 28px 64px rgba(40, 30, 25, 0.28);
-  padding: 24px 24px 28px;
+  padding: 20px 24px 26px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -855,17 +1235,24 @@
   display: none;
 }
 
-.qvCloseBtn {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 40px;
-  height: 40px;
+.qvTopControls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.qvHeartBtn,
+.qvCloseBtn,
+.picksCloseBtn {
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1.5px solid var(--v2-sand);
   background-color: #FFFFFF;
   color: var(--v2-ink);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 800;
   cursor: pointer;
   display: flex;
@@ -874,34 +1261,80 @@
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
-.qvCloseBtn:hover {
+.qvHeartBtn:hover {
+  border-color: var(--v2-orange);
+  color: var(--v2-orange);
+}
+
+.qvCloseBtn:hover,
+.picksCloseBtn:hover {
   background-color: var(--v2-orange);
   border-color: var(--v2-orange);
   color: #FFFFFF;
 }
 
-.qvCloseBtn:focus-visible {
+.qvHeartBtn:focus-visible,
+.qvCloseBtn:focus-visible,
+.picksCloseBtn:focus-visible {
+  outline: 3px solid var(--v2-orange);
+  outline-offset: 2px;
+}
+
+.qvMediaRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 4px 0 14px;
+}
+
+.qvArrowBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--v2-sand);
+  background-color: #FFFFFF;
+  color: var(--v2-purple);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(40, 30, 25, 0.08);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.qvArrowBtn:hover {
+  background-color: var(--v2-orange);
+  border-color: var(--v2-orange);
+  color: #FFFFFF;
+  transform: scale(1.06);
+}
+
+.qvArrowBtn:focus-visible {
   outline: 3px solid var(--v2-orange);
   outline-offset: 2px;
 }
 
 .qvStage {
-  width: min(100%, 270px);
+  width: min(100%, 240px);
   aspect-ratio: 1 / 1;
-  border-radius: 9999px 9999px 32px 32px;
-  background: linear-gradient(180deg, #FBF2E6 0%, #F6E9D5 100%);
+  border-radius: 9999px 9999px 30px 30px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px;
-  margin: 8px 0 18px;
+  padding: 16px;
 }
 
 .qvImg {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 14px 24px rgba(40, 30, 25, 0.18));
+  filter: drop-shadow(0 12px 22px rgba(40, 30, 25, 0.16));
 }
 
 .qvCategoryPill {
@@ -918,16 +1351,16 @@
 }
 
 .qvTitle {
-  margin: 0 0 8px;
-  font-size: clamp(24px, 2.5vw, 30px);
+  margin: 0 0 6px;
+  font-size: clamp(23px, 2.5vw, 29px);
   font-weight: 900;
   line-height: 1.12;
   color: var(--v2-purple);
 }
 
 .qvDesc {
-  margin: 0 0 22px;
-  max-width: 400px;
+  margin: 0 0 18px;
+  max-width: 420px;
   font-size: 14.5px;
   line-height: 1.5;
   color: var(--v2-ink-muted);
@@ -963,13 +1396,301 @@
   transform: translateY(-2px);
 }
 
+.qvStoreBtn:focus-visible {
+  outline: 3px solid var(--v2-purple);
+  outline-offset: 2px;
+}
+
+/* 3 Related Products Inside Quick View */
+.qvRelatedWrap {
+  width: 100%;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--v2-sand);
+  text-align: left;
+}
+
+.qvRelatedHeading {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v2-purple);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.qvRelatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.qvRelatedCard {
+  min-height: 44px;
+  padding: 8px 6px;
+  border-radius: 16px;
+  border: 1.5px solid var(--v2-sand);
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.qvRelatedCard:hover {
+  border-color: var(--v2-orange);
+  transform: translateY(-2px);
+}
+
+.qvRelatedCard:focus-visible {
+  outline: 2px solid var(--v2-orange);
+  outline-offset: 2px;
+}
+
+.qvRelatedThumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: var(--v2-sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.qvRelatedImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qvRelatedName {
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--v2-ink);
+  overflow-wrap: break-word;
+}
+
 /* ==========================================================================
-   5. CLOSING BANNER
+   6. MY PICKS SAVED LIST MODAL
+   ========================================================================== */
+.picksModalCard {
+  text-align: left;
+  align-items: stretch;
+}
+
+.picksHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.picksTitle {
+  margin: 0;
+  font-size: clamp(24px, 2.5vw, 28px);
+  font-weight: 900;
+  color: var(--v2-purple);
+}
+
+.picksList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.picksRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 18px;
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--v2-sand);
+}
+
+.picksItemBtn {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.picksThumbWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: var(--v2-sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.picksThumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.picksMeta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.picksCat {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v2-orange);
+}
+
+.picksName {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--v2-ink);
+  overflow-wrap: break-word;
+}
+
+.picksRemoveBtn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(109, 86, 134, 0.25);
+  background-color: var(--v2-cream);
+  color: var(--v2-purple);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.picksRemoveBtn:hover {
+  background-color: var(--v2-orange);
+  border-color: var(--v2-orange);
+  color: #FFFFFF;
+}
+
+.picksFooter {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.picksEmpty {
+  text-align: center;
+  padding: 18px 8px;
+}
+
+/* ==========================================================================
+   7. NON-OVERLAPPING FLOATING ACTION DOCK
+   ========================================================================== */
+.floatingDock {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.myPicksFloatingBtn,
+.backToTopBtn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.myPicksFloatingBtn {
+  border: 1.5px solid var(--v2-orange);
+  background-color: #FFFFFF;
+  color: var(--v2-ink);
+  box-shadow: 0 10px 26px rgba(40, 30, 25, 0.16);
+}
+
+.myPicksFloatingBtn:hover {
+  border-color: var(--v2-purple);
+  transform: translateY(-2px);
+}
+
+.myPicksFloatingBtn:focus-visible {
+  outline: 3px solid var(--v2-orange);
+  outline-offset: 2px;
+}
+
+.myPicksCount {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background-color: var(--v2-orange);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.backToTopBtn {
+  border: 1.5px solid var(--v2-purple);
+  background-color: var(--v2-purple);
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(109, 86, 134, 0.28);
+}
+
+.backToTopBtn:hover {
+  background-color: var(--v2-orange);
+  border-color: var(--v2-orange);
+  transform: translateY(-2px);
+}
+
+.backToTopBtn:focus-visible {
+  outline: 3px solid var(--v2-orange);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   8. CLOSING BANNER
    ========================================================================== */
 .closingWrap {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 0 clamp(14px, 3.5vw, 40px) clamp(56px, 7vw, 96px);
+  padding: 0 clamp(14px, 3.5vw, 40px) clamp(84px, 8vw, 110px);
 }
 
 .closingBanner {
@@ -977,7 +1698,7 @@
   border-radius: clamp(26px, 3.2vw, 40px);
   background: linear-gradient(135deg, #6D5686 0%, #55406D 100%);
   color: #FFFCEE;
-  padding: clamp(32px, 5vw, 60px) clamp(20px, 4vw, 48px);
+  padding: clamp(36px, 5vw, 64px) clamp(20px, 4vw, 48px);
   text-align: center;
   overflow: hidden;
   box-shadow: 0 22px 48px rgba(109, 86, 134, 0.24);
@@ -1010,7 +1731,7 @@
   max-width: 540px;
   font-size: clamp(15px, 1.25vw, 17.5px);
   line-height: 1.55;
-  color: rgba(255, 252, 238, 0.9);
+  color: rgba(255, 252, 238, 0.92);
 }
 
 .closingActions {
@@ -1132,6 +1853,7 @@
 
   .categorySection {
     scroll-margin-top: 235px;
+    padding: 24px 12px 32px;
   }
 
   .hero {
@@ -1154,7 +1876,7 @@
     margin-bottom: 14px;
   }
 
-  .floatingMini {
+  .floatingMiniBtn {
     width: 56px;
     height: 56px;
     border-radius: 18px;
@@ -1163,6 +1885,15 @@
   .spotlightFrame {
     width: 155px;
     height: 155px;
+  }
+
+  .moodSection {
+    padding: 16px 12px 12px;
+  }
+
+  .moodInner {
+    padding: 12px 14px;
+    border-radius: 20px;
   }
 
   .productGrid {
@@ -1174,9 +1905,18 @@
     display: none;
   }
 
-  .productCard {
-    padding: 9px 8px 12px;
-    border-radius: 20px;
+  .productCardBtn {
+    padding: 9px 8px 14px;
+  }
+
+  .productArch {
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .heartBtn {
+    top: 8px;
+    right: 8px;
   }
 
   .productCardName {
@@ -1193,7 +1933,7 @@
     max-width: 100%;
     border-radius: 28px 28px 0 0;
     border-bottom: none;
-    padding: 12px 20px 28px;
+    padding: 12px 16px 26px;
     animation: sheetSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -1214,7 +1954,26 @@
     height: 5px;
     border-radius: 9999px;
     background-color: rgba(109, 86, 134, 0.25);
-    margin: 0 auto 14px;
+    margin: 0 auto 10px;
+  }
+
+  /* On mobile, place floating controls cleanly across opposite bottom corners or tucked dock
+     with dedicated page bottom clearance so they never overlap each other or bottom cards */
+  .floatingDock {
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    justify-content: space-between;
+  }
+
+  .backToTopLabel {
+    display: none;
+  }
+
+  .backToTopBtn {
+    width: 46px;
+    padding: 0;
+    font-size: 18px;
   }
 }
 
@@ -1224,9 +1983,8 @@
     width: 100%;
   }
 
-  .productCard {
-    padding: 8px 6px 10px;
-    border-radius: 16px;
+  .productCardBtn {
+    padding: 8px 6px 12px;
   }
 
   .productArch {
@@ -1237,30 +1995,62 @@
   .productCardName {
     font-size: 12.5px;
   }
+
+  .qvRelatedGrid {
+    gap: 6px;
+  }
+
+  .qvRelatedName {
+    font-size: 11px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .organicBlob,
+  .surpriseBtnSpinning .spinIcon,
+  .sprinkleDot,
+  .spotlightFlick,
   .spotlightBounce,
-  .floatingOne,
-  .floatingTwo,
-  .floatingThree,
+  .floatingOne .floatingMiniBtn,
+  .floatingTwo .floatingMiniBtn,
+  .floatingThree .floatingMiniBtn,
   .ribbonTrack,
+  .categoryEntered .cardStaggerIn,
   .cardReveal,
   .productCardHighlight,
+  .heartBtnPop,
   .quickViewBackdrop,
   .quickViewCard {
     animation: none !important;
   }
 
+  .productGridCell {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .floatingParallaxWrap,
+  .floatingMiniBtn,
+  .organicBlob,
   .surpriseBtn,
   .jumpBtn,
+  .moodChip,
+  .moodResetBtn,
   .catThumbBtn,
   .searchInput,
-  .productCard,
+  .productCardWrap,
+  .productArchFill,
   .productCardImg,
+  .heartBtn,
   .showToggleBtn,
+  .qvHeartBtn,
   .qvCloseBtn,
+  .picksCloseBtn,
+  .qvArrowBtn,
   .qvStoreBtn,
+  .qvRelatedCard,
+  .myPicksFloatingBtn,
+  .backToTopBtn,
   .closingPrimaryBtn,
   .closingSecondaryBtn {
     transition: none !important;
