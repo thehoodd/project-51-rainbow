@@ -1,7 +1,26 @@
 import React from 'react';
 import { STORES } from '@/data/stores';
+import FaqSection, { FaqItem } from '@/app/components/common/FaqSection';
 import { StoreLocator } from './StoreLocator';
 import styles from './StoreLocatorPage.module.css';
+
+const STORE_LOCATOR_FAQS: FaqItem[] = [
+  {
+    question: 'Where are 51 Rainbow Ice Cream parlours located in Surat?',
+    answer:
+      '51 Rainbow has stores across prime localities in Surat including Parvat Patiya, Varachha Main Road (Hirabaug), Ring Road (Rustampura), Zampa Bazaar (Mahidharpura), Chowk Bazar (Gopipura), Surat Railway Station, Udhana Darwaja, Hodi Bangla, Athwa (Jawaharlal Nehru Garden Chowparty), Bhari Mata Road, and Vesu (Aagam Emporio).',
+  },
+  {
+    question: 'Are there 51 Rainbow outlets outside central Surat?',
+    answer:
+      'Yes, 51 Rainbow has outlets in surrounding South Gujarat towns including Bardoli (Limda Chowk), Dumas Beach (Sultanabad), Baleshwar (Kadodara-Palsana Highway), and Kim (NH 48, Moti Naroli).',
+  },
+  {
+    question: 'How do I get directions to a 51 Rainbow outlet?',
+    answer:
+      'You can browse any store in our store locator list and click “Get directions” to open the exact coordinates and navigation route on Google Maps.',
+  },
+];
 
 export default function StoreLocatorPage() {
   // Construct JSON-LD Structured Data
@@ -163,39 +182,11 @@ export default function StoreLocatorPage() {
         </section>
 
         {/* FAQ Section with Verified Factual Answers */}
-        <section className={styles.faqSection} aria-labelledby="store-faq-title">
-          <h2 id="store-faq-title" className={styles.faqHeading}>
-            Frequently Asked Questions
-          </h2>
-          <div className={styles.faqList}>
-            <div className={styles.faqItem}>
-              <h3 className={styles.faqQuestion}>
-                Where are 51 Rainbow Ice Cream parlours located in Surat?
-              </h3>
-              <p className={styles.faqAnswer}>
-                51 Rainbow has stores across prime localities in Surat including Parvat Patiya, Varachha Main Road (Hirabaug), Ring Road (Rustampura), Zampa Bazaar (Mahidharpura), Chowk Bazar (Gopipura), Surat Railway Station, Udhana Darwaja, Hodi Bangla, Athwa (Jawaharlal Nehru Garden Chowparty), Bhari Mata Road, and Vesu (Aagam Emporio).
-              </p>
-            </div>
-
-            <div className={styles.faqItem}>
-              <h3 className={styles.faqQuestion}>
-                Are there 51 Rainbow outlets outside central Surat?
-              </h3>
-              <p className={styles.faqAnswer}>
-                Yes, 51 Rainbow has outlets in surrounding South Gujarat towns including Bardoli (Limda Chowk), Dumas Beach (Sultanabad), Baleshwar (Kadodara-Palsana Highway), and Kim (NH 48, Moti Naroli).
-              </p>
-            </div>
-
-            <div className={styles.faqItem}>
-              <h3 className={styles.faqQuestion}>
-                How do I get directions to a 51 Rainbow outlet?
-              </h3>
-              <p className={styles.faqAnswer}>
-                You can browse any store in our store locator list and click &ldquo;Get directions&rdquo; to open the exact coordinates and navigation route on Google Maps.
-              </p>
-            </div>
-          </div>
-        </section>
+        <FaqSection
+          items={STORE_LOCATOR_FAQS}
+          heading="Frequently Asked Questions"
+          headingId="store-faq-title"
+        />
       </div>
     </main>
   );
