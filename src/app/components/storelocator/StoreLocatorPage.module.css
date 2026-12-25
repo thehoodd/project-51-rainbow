@@ -753,79 +753,6 @@
 }
 
 /* ==========================================================================
-   Server Crawlable List & SEO Content Sections
-   Warm brand-integrated styling with no harsh white boxes
-   ========================================================================== */
-
-.crawlableSection {
-  margin-top: 56px;
-  padding: clamp(24px, 3.5vw, 40px) clamp(20px, 3vw, 36px);
-  background: transparent;
-  /* border: 1.5px solid var(--sl-sand); */
-  border-radius: 24px;
-}
-
-.crawlableHeading {
-  margin: 0 0 12px;
-  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
-  font-family: var(--font-shrikhand), serif;
-  color: var(--sl-purple);
-}
-
-.crawlableIntro {
-  margin: 0 0 24px;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: var(--sl-cocoa);
-}
-
-.crawlableGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.crawlableItem {
-  padding: 16px 18px;
-  border: 1.5px solid var(--sl-sand);
-  border-radius: 16px;
-  background: #FFFDF8;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.crawlableItem:hover {
-  border-color: rgba(241, 89, 43, 0.45);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(40, 30, 25, 0.04);
-}
-
-.crawlableItemTitle {
-  margin: 0 0 6px;
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--sl-espresso);
-  font-family: var(--font-recoleta), serif;
-}
-
-.crawlableItemAddress {
-  margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.55;
-  color: var(--sl-cocoa);
-}
-
-.crawlableItemLinks {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  margin-top: 8px;
-}
-
-/* ==========================================================================
    Mobile Responsive Adjustments
    ========================================================================== */
 
@@ -880,10 +807,6 @@
     overflow-y: visible;
     padding-right: 0;
   }
-
-  .crawlableGrid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 600px) {
@@ -935,10 +858,5 @@
 
   .googleDirectionsLink {
     justify-content: center;
-  }
-
-  .crawlableSection {
-    padding: 20px 16px;
-    border-radius: 18px;
   }
 }

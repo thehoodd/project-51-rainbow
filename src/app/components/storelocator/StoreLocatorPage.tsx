@@ -1,6 +1,7 @@
 import React from 'react';
 import { STORES } from '@/data/stores';
 import FaqSection, { FaqItem } from '@/app/components/common/FaqSection';
+import StoreDirectory from './StoreDirectory';
 import { StoreLocator } from './StoreLocator';
 import styles from './StoreLocatorPage.module.css';
 
@@ -139,47 +140,8 @@ export default function StoreLocatorPage() {
         {/* Interactive Store Locator (Filter Bar, Scrollable List, Interactive Map) */}
         <StoreLocator initialStores={STORES} />
 
-        {/* Server-Rendered Crawlable Text List for Search Engines */}
-        <section
-          className={styles.crawlableSection}
-          aria-labelledby="crawlable-stores-title"
-        >
-          <h2 id="crawlable-stores-title" className={styles.crawlableHeading}>
-            Signature Outlets Across India &amp; USA
-          </h2>
-          <p className={styles.crawlableIntro}>
-            Browse our full parlour directory with complete street addresses and pincodes for easy reference.
-          </p>
-
-          <ol className={styles.crawlableGrid}>
-            {STORES.map((store) => (
-              <li key={store.id} className={styles.crawlableItem}>
-                <h3 className={styles.crawlableItemTitle}>
-                  {store.name} — {store.area}
-                </h3>
-                <p className={styles.crawlableItemAddress}>{store.address}</p>
-                <div className={styles.crawlableItemLinks}>
-                  {store.phone && (
-                    <a
-                      href={`tel:${store.phone.replace(/\s+/g, '')}`}
-                      className={styles.phoneLink}
-                    >
-                      {store.phone}
-                    </a>
-                  )}
-                  <a
-                    href={store.googleMapsQueryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.googleDirectionsLink}
-                  >
-                    View on Google Maps ↗
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+        {/* Server-Rendered Crawlable Store Directory */}
+        <StoreDirectory stores={STORES} />
 
         {/* FAQ Section with Verified Factual Answers */}
         <FaqSection
