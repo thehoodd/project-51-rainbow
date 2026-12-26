@@ -851,3 +851,23 @@
 .contactDirectionsBtn:hover {
   text-decoration: underline;
 }
+
+.privacyNotice {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--contact-cocoa, #705D50);
+  text-align: center;
+  font-family: var(--font-recoleta), serif;
+}
+
+.privacyNoticeLink {
+  color: #6d5686;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.privacyNoticeLink:hover {
+  color: #f1592b;
+}

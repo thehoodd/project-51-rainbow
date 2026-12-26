@@ -130,9 +130,14 @@ export default function SiteFooter() {
       </div>
 
       <div className={styles.legalBar}>
-        <Link href="/terms-and-conditions" className={styles.legalLink}>
-          Terms and Conditions
-        </Link> 
+        <div className={styles.legalLinks}>
+          <Link href="/privacy-policy" className={styles.legalLink}>
+            Privacy Policy
+          </Link>
+          <Link href="/terms-and-conditions" className={styles.legalLink}>
+            Terms and Conditions
+          </Link>
+        </div>
         <p className={styles.credit}>
         Developed by{" "}
         <a

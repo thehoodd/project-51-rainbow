@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
+import Link from 'next/link';
 import { ContactFormData, ContactFormErrors, FIELD_LIMITS } from './contact.config';
 import { validateContactForm, buildWhatsAppUrl, openWhatsApp } from './whatsapp';
 import { FormField } from './FormField';
@@ -26,6 +27,7 @@ export interface FormConfig {
   doneTitle?: string;
   doneSubtitle?: string;
   extraNotice?: React.ReactNode;
+  privacyNotice?: string;
 }
 
 export const DEFAULT_CONTACT_FORM_CONFIG: FormConfig = {
@@ -41,6 +43,8 @@ export const DEFAULT_CONTACT_FORM_CONFIG: FormConfig = {
   doneTitle: 'Almost There!',
   doneSubtitle:
     'WhatsApp is opening with your formatted message ready. Tap "Send" in WhatsApp to finish your enquiry.',
+  privacyNotice:
+    'Submitting formats your name, phone, email, location, and message in WhatsApp so we can answer your enquiry.',
 };
 
 export interface ContactFormProps {
@@ -442,6 +446,14 @@ export function ContactForm({ config }: ContactFormProps = {}) {
               </svg>
             </button>
           </div>
+
+          <p className={styles.privacyNotice}>
+            {mergedConfig.privacyNotice}{' '}
+            <Link href="/privacy-policy" className={styles.privacyNoticeLink}>
+              Privacy Policy
+            </Link>
+            .
+          </p>
         </form>
       )}
     </div>

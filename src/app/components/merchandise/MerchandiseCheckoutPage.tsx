@@ -437,6 +437,14 @@ export default function MerchandiseCheckoutPage() {
                   <button type="submit" className={styles.submitBtn}>
                     Order via WhatsApp <span aria-hidden="true">→</span>
                   </button>
+
+                  <p className={styles.privacyNotice}>
+                    Submitting formats your name, phone, delivery address, and cart items in WhatsApp so we can confirm your merchandise request.{" "}
+                    <Link href="/privacy-policy" className={styles.privacyNoticeLink}>
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
                 </form>
               )}
             </section>

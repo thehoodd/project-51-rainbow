@@ -180,13 +180,25 @@
   font-size: 0.7rem;
 }
 
-.legalLink,
-.credit {
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
   margin-top: 15px;
   margin-bottom: 15px;
+}
+
+.legalLink,
+.credit {
   color: #705d50;
   font-size: 12px;
   font-weight: 700;
+}
+
+.credit {
+  margin-top: 15px;
+  margin-bottom: 15px;
 }
 
 .legalLink {
@@ -311,13 +323,24 @@
 
 /* SMALL MOBILE */
 
-@media (max-width: 460px) {
+@media (max-width: 540px) {
   .legalBar {
     flex-direction: column;
     justify-content: center;
-    gap: 4px;
-    padding: 10px 16px;
+    gap: 8px;
+    padding: 12px 16px;
     text-align: center;
+  }
+
+  .legalLinks {
+    justify-content: center;
+    margin-top: 6px;
+    margin-bottom: 0;
+  }
+
+  .credit {
+    margin-top: 0;
+    margin-bottom: 6px;
   }
 }
 

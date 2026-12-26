@@ -495,3 +495,22 @@
     text-align: left;
   }
 }
+
+.privacyNotice {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgba(56, 39, 71, 0.78);
+  text-align: center;
+}
+
+.privacyNoticeLink {
+  color: #6d5686;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.privacyNoticeLink:hover {
+  color: #f1592b;
+}

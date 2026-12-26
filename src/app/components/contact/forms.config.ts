@@ -31,6 +31,8 @@ export const INVESTOR_FORM_CONFIG: FormConfig = {
   doneTitle: 'Almost There!',
   doneSubtitle:
     'WhatsApp is opening with your formatted investor enquiry. Tap "Send" in WhatsApp to finish.',
+  privacyNotice:
+    'Submitting formats your name, phone, email, address, and enquiry details in WhatsApp to review investment or franchise interest.',
 };
 
 /**
@@ -50,4 +52,6 @@ export const CAREER_FORM_CONFIG: FormConfig = {
   doneSubtitle:
     'WhatsApp is opening with your application details. Open WhatsApp and attach your CV there before sending.',
   extraNotice: 'Open WhatsApp and attach your CV there before sending.',
+  privacyNotice:
+    'Submitting formats your name, phone, email, location, and application notes in WhatsApp (plus any CV you attach there) to review your job application.',
 };
