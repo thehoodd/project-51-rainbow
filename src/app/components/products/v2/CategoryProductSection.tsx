@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Product } from '@/data/products';
 import { ProductCategory } from '@/data/categories';
-import styles from '../ProductsV2.module.css';
+import styles from './ProductsV2.module.css';
 
 export interface CategoryProductSectionProps {
   category: ProductCategory;

@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/data/products';
-import styles from '../ProductsV2.module.css';
+import styles from './ProductsV2.module.css';
 
 export interface MyPicksModalProps {
   isOpen: boolean;

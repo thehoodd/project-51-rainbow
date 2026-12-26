@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/data/products';
-import styles from '../ProductsV2.module.css';
+import styles from './ProductsV2.module.css';
 
 // Developer switch for the popup backdrop shape behind the product:
 // - "fullpill": full vertical capsule rounded on top AND bottom -> styles.qvStageFullPill in ProductsV2.module.css

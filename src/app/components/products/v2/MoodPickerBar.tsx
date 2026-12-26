@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { MOOD_OPTIONS, MoodId } from '../moodUtils';
-import styles from '../ProductsV2.module.css';
+import { MOOD_OPTIONS, MoodId } from './moodUtils';
+import styles from './ProductsV2.module.css';
 
 export interface MoodPickerBarProps {
   selectedMood: MoodId | null;

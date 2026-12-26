@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Product } from '@/data/products';
 import { ProductCategory } from '@/data/categories';
 import type { SpinQuartet } from './ProductsV2Client';
-import styles from '../ProductsV2.module.css';
+import styles from './ProductsV2.module.css';
 
 export interface HeroSpotlightProps {
   featuredProduct: Product;

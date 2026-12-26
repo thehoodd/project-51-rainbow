@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ProductCategory } from '@/data/categories';
-import styles from '../ProductsV2.module.css';
+import styles from './ProductsV2.module.css';
 
 export interface CategoryThumbItem {
   category: ProductCategory;

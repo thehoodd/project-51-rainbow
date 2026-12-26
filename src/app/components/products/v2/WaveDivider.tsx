@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from '../ProductsV2.module.css';
+import styles from './ProductsV2.module.css';
 
 export interface WaveDividerProps {
   topColor: string;

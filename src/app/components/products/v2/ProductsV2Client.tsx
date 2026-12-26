@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Product } from '@/data/products';
 import { ProductCategory } from '@/data/categories';
-import { matchesMood, MoodId } from '../moodUtils';
+import { matchesMood, MoodId } from './moodUtils';
 import HeroSpotlight from './HeroSpotlight';
 import MoodPickerBar from './MoodPickerBar';
 import CategoryStickyBar, { CategoryThumbItem } from './CategoryStickyBar';
@@ -11,7 +11,7 @@ import CategoryProductSection from './CategoryProductSection';
 import ProductQuickView from './ProductQuickView';
 import MyPicksModal from './MyPicksModal';
 import WaveDivider from './WaveDivider';
-import styles from '../ProductsV2.module.css';
+import styles from './ProductsV2.module.css';
 
 const FAVS_STORAGE_KEY = '51r-v2-favs';
 // Total spin duration = sum of step delays = 920ms (< 1.5s).
