@@ -1,8 +1,38 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import styles from "./HeroSection.module.css";
 
+const mainFoodItems = [
+  {
+    name: "Red Rose Falooda",
+    image: "/home/hero/dessert-1.webp",
+    element: "/home/hero/rose.png",
+  },
+  {
+    name: "Cookies & Cream Thickshake",
+    image: "/home/hero/dessert-2.webp",
+    element: "/home/hero/oreo.png",
+  },
+  {
+    name: "Chocolate Chips Coco",
+    image: "/home/hero/dessert-3.webp",
+    element: "/home/hero/choco.png",
+  },
+  {
+    name: "Badam Shake",
+    image: "/home/hero/dessert-4.webp",
+    element: "/home/hero/almonds.png",
+  },
+  {
+    name: "Mango Smoothie",
+    image: "/home/hero/dessert-5.webp",
+    element: "/home/hero/mango.png",
+  },
+];
+
+/*
 const desserts = [
   {
     id: 1,
@@ -62,8 +92,20 @@ const desserts = [
 ];
 
 const backgrounds = desserts.map((dessert) => `/home/hero/bg-${dessert.id}.webp`);
+*/
 
 export default function HeroSection() {
+  const [foodIndex, setFoodIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setFoodIndex((current) => (current + 1) % mainFoodItems.length);
+    }, 2500);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  /*
   const [activeIndex, setActiveIndex] = useState(0);
 
   // Automatically change dessert every 5 seconds
@@ -74,12 +116,12 @@ export default function HeroSection() {
 
     return () => clearInterval(interval);
   }, []);
+  */
 
   return (
     <section className={styles.hero}>
+      {/*
       <div className={styles.heroCollection}>
-
-        {/* Background Images */}
         {backgrounds.map((background, index) => (
           <div
             key={background}
@@ -93,7 +135,6 @@ export default function HeroSection() {
           />
         ))}
 
-        {/* Dessert Slides */}
         {desserts.map((dessert, index) => {
           const isActive = activeIndex === index;
 
@@ -111,7 +152,6 @@ export default function HeroSection() {
                 <p>{dessert.description}</p>
               </div>
 
-              {/* Center Product Image */}
               <div className={styles.heroProduct}>
                 <div className={styles.productGlow} />
 
@@ -134,15 +174,42 @@ export default function HeroSection() {
                 ))}
               </ul>
 
-              {/* Slide Number */}
-              {/* <span className={styles.heroIndex}>
-                0{dessert.id} <span>/ {String(desserts.length).padStart(2, "0")}</span>
-              </span> */}
-
             </article>
           );
         })}
 
+      </div>
+      */}
+      <div className={styles.mainFoodElements} aria-hidden="true">
+        {Array.from({ length: 5 }, (_, index) => (
+          <span className={styles.mainFoodElement} key={index}>
+            <Image
+              src={mainFoodItems[foodIndex].element}
+              alt=""
+              fill
+              sizes="(max-width: 700px) 20vw, 14vw"
+            />
+          </span>
+        ))}
+      </div>
+      <div className={styles.mainFoodSlider} aria-label="Featured desserts">
+        {mainFoodItems.map((item, index) => (
+          <span
+            className={styles.mainFoodFrame}
+            key={item.image}
+            aria-hidden={foodIndex !== index}
+          >
+            <Image
+              className={`${styles.mainFoodItem} ${foodIndex === index ? styles.mainFoodItemActive : ""}`}
+              src={item.image}
+              alt={item.name}
+              fill
+              preload={index === 0}
+              loading={index === 0 ? undefined : "eager"}
+              sizes="(max-width: 700px) 84vw, 48vw"
+            />
+          </span>
+        ))}
       </div>
     </section>
   );

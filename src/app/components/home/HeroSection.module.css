@@ -618,3 +618,159 @@
   }
 
 }
+
+.mainFoodElements {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mainFoodElement {
+  position: absolute;
+  display: block;
+  width: clamp(72px, 10vw, 142px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 10px 12px rgb(40 25 20 / 16%));
+  animation: ingredientFloat 6s ease-in-out infinite;
+}
+
+.mainFoodElement img {
+  object-fit: contain;
+}
+
+.mainFoodElement:nth-child(1) {
+  top: 21%;
+  left: 21%;
+  --element-rotation: -16deg;
+}
+
+.mainFoodElement:nth-child(2) {
+  top: 34%;
+  right: 17%;
+  width: clamp(78px, 11vw, 152px);
+  --element-rotation: 13deg;
+  animation-delay: -1.5s;
+}
+
+.mainFoodElement:nth-child(3) {
+  bottom: 17%;
+  left: 20%;
+  width: clamp(92px, 13vw, 176px);
+  --element-rotation: 12deg;
+  filter: blur(1px) drop-shadow(0 10px 12px rgb(40 25 20 / 16%));
+  animation-delay: -3s;
+}
+
+.mainFoodElement:nth-child(4) {
+  top: 10%;
+  right: 7%;
+  width: clamp(100px, 14vw, 190px);
+  opacity: 0.78;
+  --element-rotation: -10deg;
+  filter: blur(2px) drop-shadow(0 10px 12px rgb(40 25 20 / 16%));
+  animation-delay: -4s;
+}
+
+.mainFoodElement:nth-child(5) {
+  right: 25%;
+  bottom: 19%;
+  width: clamp(66px, 8vw, 112px);
+  --element-rotation: -12deg;
+  animation-delay: -2s;
+}
+
+@keyframes ingredientFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--element-rotation));
+  }
+
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(calc(var(--element-rotation) + 5deg));
+  }
+}
+
+.mainFoodSlider {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.mainFoodFrame {
+  position: absolute;
+  width: min(52vw, 650px);
+  height: min(72svh, 560px);
+}
+
+.mainFoodItem {
+  object-fit: contain;
+  filter: drop-shadow(0 22px 26px rgb(40 25 20 / 18%));
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition:
+    opacity 650ms ease,
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mainFoodItemActive {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (max-width: 1100px) {
+  .mainFoodFrame {
+    width: min(62vw, 580px);
+    height: min(66svh, 500px);
+  }
+}
+
+@media (max-width: 700px) {
+  .mainFoodElement:nth-child(1) {
+    top: 24%;
+    left: 2%;
+    width: clamp(58px, 16vw, 84px);
+  }
+
+  .mainFoodElement:nth-child(2) {
+    top: 27%;
+    right: 1%;
+    width: clamp(60px, 17vw, 90px);
+  }
+
+  .mainFoodElement:nth-child(3) {
+    bottom: 17%;
+    left: 0;
+    width: clamp(72px, 20vw, 108px);
+  }
+
+  .mainFoodElement:nth-child(4) {
+    top: 11%;
+    right: 0;
+    width: clamp(78px, 22vw, 118px);
+  }
+
+  .mainFoodElement:nth-child(5) {
+    right: 4%;
+    bottom: 19%;
+    width: clamp(52px, 14vw, 76px);
+  }
+
+  .mainFoodFrame {
+    width: min(88vw, 460px);
+    height: min(58svh, 440px);
+    min-height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mainFoodItem,
+  .mainFoodElement {
+    transition-duration: 0.01ms;
+    animation: none;
+  }
+}
