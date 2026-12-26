@@ -1,41 +1,48 @@
-import Image from "next/image";
-import Link from "next/link";
 import { TEAM_MEMBERS, type TeamMember } from "@/data/team-data";
+import TeamAvatar from "./TeamAvatar";
 import styles from "./TeamPage.module.css";
 
-function getRoleInitials(role: string): string {
-  const words = role.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "51";
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return `${words[0][0]}${words[1][0]}`.toUpperCase();
-}
+const ARCH_TINT_CLASSES = [
+  styles.archOrange,
+  styles.archPurple,
+  styles.archSand,
+] as const;
 
-function TeamMemberCard({ member }: { member: TeamMember }) {
+function TeamMemberCard({
+  member,
+  index,
+}: {
+  member: TeamMember;
+  index: number;
+}) {
+  const archTintClass = ARCH_TINT_CLASSES[index % ARCH_TINT_CLASSES.length];
+
   return (
     <article className={styles.card}>
-      <div className={styles.photoFrame}>
-        {member.photo ? (
-          <Image
-            src={member.photo}
-            alt={`${member.name} — ${member.role}`}
-            fill
-            sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, 376px"
-            className={styles.photo}
-          />
-        ) : (
-          <div className={styles.photoFallback} aria-hidden="true">
-            <span className={styles.fallbackBadge}>51 RAINBOW</span>
-            <span className={styles.fallbackMonogram}>
-              {getRoleInitials(member.role)}
-            </span>
+      <div className={styles.archStage}>
+        <div className={`${styles.archBackdrop} ${archTintClass}`} aria-hidden="true" />
+        <div className={styles.archAvatarClip}>
+          <div className={styles.archAvatarMotion}>
+            <TeamAvatar
+              member={member}
+              uid="card"
+              className={styles.archAvatar}
+            />
           </div>
-        )}
+        </div>
       </div>
 
-      <div className={styles.cardBody}>
-        <p className={styles.role}>{member.role}</p>
-        <h2 className={styles.name}>{member.name}</h2>
-        {member.bio && <p className={styles.bio}>{member.bio}</p>}
+      <div className={styles.cardText}>
+        {member.name ? (
+          <>
+            <h2 className={styles.cardHeading}>{member.name}</h2>
+            <p className={styles.cardRoleLabel}>{member.role}</p>
+          </>
+        ) : (
+          <h2 className={styles.cardHeading}>{member.role}</h2>
+        )}
+
+        {member.bio && <p className={styles.cardBio}>{member.bio}</p>}
       </div>
     </article>
   );
@@ -51,22 +58,15 @@ export default function TeamPage() {
           <p className={styles.eyebrow}>THE 51 RAINBOW TEAM</p>
           <h1 className={styles.title}>The people behind every scoop</h1>
           <p className={styles.intro}>
-            Get to know the leadership team bringing Rainbow flavors, heritage
-            craft, and joyful parlour experiences to life.
+            Meet the team bringing 51 Rainbow&apos;s flavours, craft and parlour
+            experiences to life.
           </p>
         </header>
 
         <section className={styles.grid} aria-label="Leadership team">
-          {sortedMembers.map((member) => (
-            <TeamMemberCard key={member.id} member={member} />
+          {sortedMembers.map((member, index) => (
+            <TeamMemberCard key={member.id} member={member} index={index} />
           ))}
-        </section>
-
-        <section className={styles.ctaBox} aria-label="Careers call to action">
-          <p className={styles.ctaText}>Want to be part of the story?</p>
-          <Link href="/career" className={styles.ctaButton}>
-            Explore Careers <span aria-hidden="true">→</span>
-          </Link>
         </section>
       </div>
     </main>
