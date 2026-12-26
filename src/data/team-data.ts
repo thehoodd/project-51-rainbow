@@ -59,10 +59,11 @@ export type TeamMember = {
   order: number;
 };
 
-// TODO: customize names and avatar traits when client leadership details are finalized
+// SAMPLE NAMES: replace with real names before going live
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "ceo",
+    name: "Aarav Mehta", // SAMPLE
     role: "Chief Executive Officer",
     bio: "Guiding 51 Rainbow's four-decade dairy heritage and nationwide parlour vision.",
     order: 1,
@@ -77,6 +78,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "marketing-director",
+    name: "Riya Desai", // SAMPLE
     role: "Marketing Director",
     bio: "Sharing the colours, stories, and joyful celebrations of 51 Rainbow with every neighbourhood.",
     order: 2,
@@ -91,6 +93,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "product-director",
+    name: "Kavya Shah", // SAMPLE
     role: "Product Director",
     bio: "Crafting small-batch artisanal scoops, faloodas, and signature Surti cold coco recipes.",
     order: 3,
@@ -105,6 +108,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "operations-director",
+    name: "Rohan Patel", // SAMPLE
     role: "Operations Director",
     bio: "Ensuring consistent dairy freshness and warm hospitality across every outlet.",
     order: 4,
@@ -119,6 +123,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "franchise-head",
+    name: "Neha Joshi", // SAMPLE
     role: "Franchise Head",
     bio: "Partnering with entrepreneurs to bring 51 Rainbow parlours to new cities and communities.",
     order: 5,
@@ -133,6 +138,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "creative-director",
+    name: "Dev Trivedi", // SAMPLE
     role: "Creative Director",
     bio: "Shaping the playful visual identity, packaging, and parlour experiences.",
     order: 6,
