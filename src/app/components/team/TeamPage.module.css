@@ -1,6 +1,5 @@
 .page {
   min-height: calc(100vh - 80px);
-  padding: clamp(36px, 5vw, 68px) 20px clamp(64px, 8vw, 96px);
   background: #fffcee;
   color: #382747;
 }
@@ -10,11 +9,15 @@
   margin: 0 auto;
 }
 
-/* Header */
+/* Hero Section */
+
+.hero {
+  padding: clamp(24px, 4vw, 48px) 20px 0;
+}
 
 .header {
   max-width: 720px;
-  margin: 0 auto clamp(36px, 5vw, 56px);
+  margin: 0 auto clamp(24px, 3.2vw, 38px);
   text-align: center;
 }
 
@@ -46,7 +49,74 @@
   line-height: 1.65;
 }
 
-/* Team Cards Grid (3 cols desktop, 2 cols tablet, centered incomplete last row) */
+/* Hero Counter Lineup */
+
+.heroLineupStage {
+  position: relative;
+  width: min(1060px, 100%);
+  margin: 0 auto;
+  padding-top: 8px;
+  overflow: hidden;
+}
+
+.heroAvatarsRow {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--hero-count, 6), minmax(0, 1fr));
+  align-items: end;
+  width: 100%;
+  padding: 0 clamp(10px, 2vw, 24px);
+  box-sizing: border-box;
+}
+
+.heroAvatarItem {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  animation: heroRise 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--rise-delay, 0ms)
+    both;
+  will-change: transform, opacity;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heroAvatarSvg {
+  display: block;
+  width: clamp(78px, 17vw, 200px);
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.counterFront {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: clamp(56px, 7.2vw, 88px);
+  margin-top: calc(clamp(12px, 2vw, 28px) * -1);
+}
+
+.counterSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Team Cards Section */
+
+.cardsSection {
+  padding: clamp(36px, 4.5vw, 56px) 20px clamp(52px, 6.5vw, 80px);
+}
 
 .grid {
   --team-gap: clamp(24px, 3vw, 40px);
@@ -165,9 +235,67 @@
   line-height: 1.58;
 }
 
+/* Full-width Careers Sand Band */
+
+.careersBand {
+  width: 100%;
+  background: #f6e9d5;
+  padding: clamp(44px, 5.5vw, 68px) 20px;
+}
+
+.careersInner {
+  width: min(720px, 100%);
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.careersPrompt {
+  margin: 0;
+  color: #382747;
+  font-family: var(--font-recoleta-full), Georgia, serif;
+  font-size: clamp(1.18rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.careersButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 30px;
+  border-radius: 9999px;
+  background: #6d5686;
+  color: #fffcee;
+  font-family: var(--font-recoleta-full), Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.careersButton:hover {
+  background: #56426c;
+  transform: translateY(-2px);
+}
+
+.careersButton:focus-visible {
+  outline: 3px solid #6d5686;
+  outline-offset: 4px;
+}
+
 /* Tablet: 2 columns */
 
 @media (max-width: 1024px) {
+  .heroAvatarSvg {
+    width: clamp(78px, 18.5vw, 165px);
+  }
+
   .grid {
     --team-gap: 28px;
   }
@@ -177,11 +305,32 @@
   }
 }
 
-/* Mobile: horizontal row card (smaller 112px arch left + text right) */
+/* Mobile: overlapping lineup + horizontal card rows */
 
 @media (max-width: 600px) {
-  .page {
-    padding: 28px 16px 64px;
+  .hero {
+    padding: 20px 12px 0;
+  }
+
+  .header {
+    margin-bottom: 20px;
+  }
+
+  .heroAvatarsRow {
+    padding: 0 12px;
+  }
+
+  .heroAvatarSvg {
+    width: clamp(74px, 21.5vw, 94px);
+  }
+
+  .counterFront {
+    height: 54px;
+    margin-top: -12px;
+  }
+
+  .cardsSection {
+    padding: 32px 16px 48px;
   }
 
   .grid {
@@ -215,7 +364,7 @@
     flex: 1;
     min-width: 0;
     margin-top: 0;
-    padding: 10px 0 0;
+    padding: 8px 0 0;
   }
 
   .cardHeading {
@@ -227,15 +376,27 @@
     font-size: 0.9rem;
     line-height: 1.5;
   }
+
+  .careersBand {
+    padding: 40px 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .archAvatarMotion {
+  .heroAvatarItem {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .archAvatarMotion,
+  .careersButton {
     transition: none;
   }
 
   .card:hover .archAvatarMotion,
-  .card:focus-within .archAvatarMotion {
+  .card:focus-within .archAvatarMotion,
+  .careersButton:hover {
     transform: none;
   }
 }
