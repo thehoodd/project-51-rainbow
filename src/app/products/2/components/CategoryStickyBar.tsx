@@ -15,7 +15,6 @@ export interface CategoryStickyBarProps {
   activeSlug: string;
   searchQuery: string;
   totalProducts: number;
-  scrollProgress: number;
   onSelectCategory: (slug: string) => void;
   onSearchChange: (value: string) => void;
 }
@@ -25,7 +24,6 @@ export default function CategoryStickyBar({
   activeSlug,
   searchQuery,
   totalProducts,
-  scrollProgress,
   onSelectCategory,
   onSearchChange,
 }: CategoryStickyBarProps) {
@@ -338,14 +336,6 @@ export default function CategoryStickyBar({
               </div>
             )}
           </div>
-        </div>
-
-        {/* Thin orange scroll progress line docked along the bottom edge of the category bar */}
-        <div className={styles.barProgressTrack} aria-hidden="true">
-          <div
-            className={styles.barProgressFill}
-            style={{ transform: `scaleX(${scrollProgress})` }}
-          />
         </div>
       </div>
     </>

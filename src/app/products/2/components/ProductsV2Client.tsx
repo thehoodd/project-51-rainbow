@@ -152,7 +152,6 @@ export default function ProductsV2Client({
   const [recentPopId, setRecentPopId] = useState<string | null>(null);
   const [isPicksOpen, setIsPicksOpen] = useState(false);
 
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [showFloatingDock, setShowFloatingDock] = useState(false);
 
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -230,20 +229,14 @@ export default function ProductsV2Client({
     return () => window.removeEventListener('resize', update);
   }, []);
 
-  // Scroll progress bar & Back to top button visibility (throttled by rAF)
+  // Floating dock (My picks + Back to top) visibility on scroll (throttled by rAF)
   useEffect(() => {
     let rafId: number | null = null;
     const handleScroll = () => {
       if (rafId !== null) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = null;
-        const maxScroll = Math.max(
-          1,
-          document.documentElement.scrollHeight - window.innerHeight
-        );
-        const y = window.scrollY;
-        setScrollProgress(Math.min(1, Math.max(0, y / maxScroll)));
-        setShowFloatingDock(y > 280);
+        setShowFloatingDock(window.scrollY > 280);
       });
     };
 
@@ -591,7 +584,6 @@ export default function ProductsV2Client({
         activeSlug={activeSlug}
         searchQuery={searchQuery}
         totalProducts={allProducts.length}
-        scrollProgress={scrollProgress}
         onSelectCategory={handleSelectCategory}
         onSearchChange={setSearchQuery}
       />
@@ -694,7 +686,6 @@ export default function ProductsV2Client({
       <ProductQuickView
         product={quickViewProduct}
         categoryProducts={quickViewGroup?.products ?? []}
-        categorySubtitle={quickViewGroup?.category.subtitle ?? ''}
         archFillColor={quickViewGroup?.archFillColor ?? '#FCE3D2'}
         isFavourite={quickViewProduct ? favouriteSet.has(quickViewProduct.id) : false}
         onClose={handleCloseQuickView}

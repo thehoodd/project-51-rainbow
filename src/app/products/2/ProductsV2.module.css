@@ -670,7 +670,7 @@
 }
 
 /* ==========================================================================
-   3. STICKY CATEGORY BAR + EXPANDABLE SEARCH + BOTTOM PROGRESS LINE
+   3. STICKY CATEGORY BAR + EXPANDABLE SEARCH
    ========================================================================== */
 .stickySentinel {
   width: 100%;
@@ -687,7 +687,7 @@
   background-color: var(--v2-cream);
   border-bottom: 1px solid rgba(246, 233, 213, 0.95);
   box-shadow: none;
-  padding: 6px clamp(12px, 3vw, 28px) 9px;
+  padding: 6px clamp(12px, 3vw, 28px) 7px;
   transition: box-shadow 200ms ease;
 }
 
@@ -1035,26 +1035,6 @@
 .searchClear:hover {
   background-color: var(--v2-orange);
   color: #FFFFFF;
-}
-
-/* Thin orange scroll progress bar along the bottom edge of the category bar */
-.barProgressTrack {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background-color: rgba(246, 233, 213, 0.55);
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.barProgressFill {
-  width: 100%;
-  height: 100%;
-  background-color: var(--v2-orange);
-  transform-origin: left center;
-  will-change: transform;
 }
 
 /* ==========================================================================
@@ -1438,6 +1418,7 @@
   max-height: 92vh;
   overflow-x: hidden;
   overflow-y: auto;
+  touch-action: pan-y;
   border-radius: 30px;
   background-color: var(--v2-cream);
   border: 2px solid var(--v2-sand);
@@ -1557,9 +1538,7 @@
    Wheel curve positions: 0 deg = left, 90 deg = center (in focus), 180 deg = right.
    Change --qv-wheel-speed (here and CAROUSEL_DURATION_MS in ProductQuickView.tsx) to adjust speed. */
 .qvStageWrap {
-  --qv-wheel-speed: 500ms;
-  --qv-wheel-rx: 120px;
-  --qv-wheel-ry: 44px;
+  --qv-wheel-speed: 600ms;
   position: relative;
   display: flex;
   align-items: center;
@@ -1591,7 +1570,7 @@
   border-radius: 9999px 9999px 30px 30px;
 }
 
-/* Product rotation layer hovering in front of the stationary pill */
+/* Product rotation layer hovering in front of the stationary pill (transform + opacity driven by rAF) */
 .qvWheelStage {
   position: absolute;
   inset: 0;
@@ -1616,140 +1595,6 @@
   padding: 28px 20px;
 }
 
-.qvSlideOutLeft {
-  z-index: 2;
-  animation: qvArcCenterToLeft var(--qv-wheel-speed) cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.qvSlideInFromRight {
-  z-index: 3;
-  animation: qvArcRightToCenter var(--qv-wheel-speed) cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.qvSlideOutRight {
-  z-index: 2;
-  animation: qvArcCenterToRight var(--qv-wheel-speed) cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.qvSlideInFromLeft {
-  z-index: 3;
-  animation: qvArcLeftToCenter var(--qv-wheel-speed) cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* 90 deg -> 0 deg (current leaves left along half-circle arc, upright, shrinks & fades) */
-@keyframes qvArcCenterToLeft {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  25% {
-    opacity: 0.85;
-    transform: translate3d(calc(var(--qv-wheel-rx) * -0.383), calc(var(--qv-wheel-ry) * 0.076), 0) scale(0.88);
-  }
-  50% {
-    opacity: 0.55;
-    transform: translate3d(calc(var(--qv-wheel-rx) * -0.707), calc(var(--qv-wheel-ry) * 0.293), 0) scale(0.73);
-  }
-  75% {
-    opacity: 0.22;
-    transform: translate3d(calc(var(--qv-wheel-rx) * -0.924), calc(var(--qv-wheel-ry) * 0.617), 0) scale(0.58);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(calc(var(--qv-wheel-rx) * -1), var(--qv-wheel-ry), 0) scale(0.46);
-  }
-}
-
-/* 180 deg -> 90 deg (next enters from right along half-circle arc, upright, grows to focus) */
-@keyframes qvArcRightToCenter {
-  0% {
-    opacity: 0;
-    transform: translate3d(var(--qv-wheel-rx), var(--qv-wheel-ry), 0) scale(0.46);
-  }
-  25% {
-    opacity: 0.26;
-    transform: translate3d(calc(var(--qv-wheel-rx) * 0.924), calc(var(--qv-wheel-ry) * 0.617), 0) scale(0.58);
-  }
-  50% {
-    opacity: 0.62;
-    transform: translate3d(calc(var(--qv-wheel-rx) * 0.707), calc(var(--qv-wheel-ry) * 0.293), 0) scale(0.74);
-  }
-  75% {
-    opacity: 0.9;
-    transform: translate3d(calc(var(--qv-wheel-rx) * 0.383), calc(var(--qv-wheel-ry) * 0.076), 0) scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-/* 90 deg -> 180 deg (current leaves right along half-circle arc, upright, shrinks & fades) */
-@keyframes qvArcCenterToRight {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  25% {
-    opacity: 0.85;
-    transform: translate3d(calc(var(--qv-wheel-rx) * 0.383), calc(var(--qv-wheel-ry) * 0.076), 0) scale(0.88);
-  }
-  50% {
-    opacity: 0.55;
-    transform: translate3d(calc(var(--qv-wheel-rx) * 0.707), calc(var(--qv-wheel-ry) * 0.293), 0) scale(0.73);
-  }
-  75% {
-    opacity: 0.22;
-    transform: translate3d(calc(var(--qv-wheel-rx) * 0.924), calc(var(--qv-wheel-ry) * 0.617), 0) scale(0.58);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--qv-wheel-rx), var(--qv-wheel-ry), 0) scale(0.46);
-  }
-}
-
-/* 0 deg -> 90 deg (prev enters from left along half-circle arc, upright, grows to focus) */
-@keyframes qvArcLeftToCenter {
-  0% {
-    opacity: 0;
-    transform: translate3d(calc(var(--qv-wheel-rx) * -1), var(--qv-wheel-ry), 0) scale(0.46);
-  }
-  25% {
-    opacity: 0.26;
-    transform: translate3d(calc(var(--qv-wheel-rx) * -0.924), calc(var(--qv-wheel-ry) * 0.617), 0) scale(0.58);
-  }
-  50% {
-    opacity: 0.62;
-    transform: translate3d(calc(var(--qv-wheel-rx) * -0.707), calc(var(--qv-wheel-ry) * 0.293), 0) scale(0.74);
-  }
-  75% {
-    opacity: 0.9;
-    transform: translate3d(calc(var(--qv-wheel-rx) * -0.383), calc(var(--qv-wheel-ry) * 0.076), 0) scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes qvSimpleFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes qvSimpleFadeOut {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
 .qvImg {
   width: 100%;
   height: 100%;
@@ -1762,20 +1607,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-bottom: 16px;
 }
 
 .qvTextFade {
-  animation: qvMetaFade var(--qv-wheel-speed, 500ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: qvMetaFade var(--qv-wheel-speed, 600ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes qvMetaFade {
   from {
     opacity: 0;
-    transform: translateY(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -1792,20 +1636,18 @@
   margin-bottom: 8px;
 }
 
+/* Reserved 2-line height keeps buttons and related cards below completely steady even for long names */
 .qvTitle {
-  margin: 0 0 6px;
-  font-size: clamp(23px, 2.5vw, 29px);
+  margin: 0;
+  width: 100%;
+  min-height: 2.32em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(20px, 2.3vw, 27px);
   font-weight: 900;
-  line-height: 1.12;
+  line-height: 1.15;
   color: var(--v2-purple);
-}
-
-.qvDesc {
-  margin: 0 0 18px;
-  max-width: 420px;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--v2-ink-muted);
 }
 
 .qvActions {
@@ -2400,11 +2242,6 @@
     gap: 8px;
   }
 
-  .qvStageWrap {
-    --qv-wheel-rx: 76px;
-    --qv-wheel-ry: 30px;
-  }
-
   .qvStageFullPill {
     width: 170px;
   }
@@ -2494,15 +2331,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .qvSlideInFromRight,
-  .qvSlideInFromLeft,
   .qvTextFade {
-    animation: qvSimpleFadeIn 200ms ease-out forwards !important;
-  }
-
-  .qvSlideOutLeft,
-  .qvSlideOutRight {
-    animation: qvSimpleFadeOut 200ms ease-out forwards !important;
+    animation: qvMetaFade 220ms ease-out forwards !important;
   }
 
   .organicBlob,
