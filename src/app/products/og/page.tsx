@@ -6,7 +6,11 @@ import '@/styles/products.css';
 export const metadata: Metadata = {
   title: 'Explore The Products | 51 Rainbow Ice Cream',
   description:
-    'Explore 51 Rainbow’s complete universe of handcrafted artisan scoops, royal faloodas, thickshakes, sundaes, waffles, ice cream cakes, and cold coco.'
+    'Explore 51 Rainbow’s complete universe of handcrafted artisan scoops, royal faloodas, thickshakes, sundaes, waffles, ice cream cakes, and cold coco.',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function ProductsPage() {
