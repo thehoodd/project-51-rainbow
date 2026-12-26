@@ -159,10 +159,14 @@ export default function HeroSpotlight({
             />
 
             {sprinkleKey > 0 && (
-              <div key={sprinkleKey} className={styles.sprinkleBurst} aria-hidden="true">
-                {SPRINKLES.map((sp, i) => (
+              <div
+                key={`sprinkle-burst-${sprinkleKey}`}
+                className={styles.sprinkleBurst}
+                aria-hidden="true"
+              >
+                {SPRINKLES.map((sp) => (
                   <span
-                    key={i}
+                    key={`sprinkle-${sp.x}-${sp.y}`}
                     className={styles.sprinkleDot}
                     style={
                       {
@@ -179,7 +183,7 @@ export default function HeroSpotlight({
 
             {floatingAccents.slice(0, 3).map((accent, idx) => (
               <div
-                key={accent.id}
+                key={`floating-${accent.categorySlug}-${accent.id}`}
                 className={`${styles.floatingParallaxWrap} ${floatPosClasses[idx] ?? ''}`}
                 style={
                   {
@@ -210,7 +214,7 @@ export default function HeroSpotlight({
             ))}
 
             <div
-              key={bounceKey}
+              key={`spotlight-frame-${bounceKey}`}
               className={`${styles.spotlightFrame} ${
                 isSpinning
                   ? styles.spotlightFlick
@@ -265,9 +269,9 @@ export default function HeroSpotlight({
       <div className={styles.heroRibbon} aria-hidden="true">
         <div className={styles.ribbonTrack}>
           {[0, 1].map((dupIdx) => (
-            <div key={dupIdx} className={styles.ribbonGroup}>
+            <div key={`ribbon-group-${dupIdx}`} className={styles.ribbonGroup}>
               {categories.map((cat) => (
-                <span key={`${dupIdx}-${cat.slug}`} className={styles.ribbonItem}>
+                <span key={`ribbon-${dupIdx}-${cat.slug}`} className={styles.ribbonItem}>
                   <span>{cat.name}</span>
                   <span className={styles.ribbonDot}>✦</span>
                 </span>

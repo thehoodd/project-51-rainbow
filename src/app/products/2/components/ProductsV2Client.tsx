@@ -315,9 +315,18 @@ export default function ProductsV2Client({
   const handleSelectCategory = (slug: string) => {
     setActiveSlug(slug);
     const el = document.getElementById(`v2-cat-${slug}`);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (!el) return;
+
+    const pageEl = el.closest('[data-v2-page]') as HTMLElement | null;
+    const rawOffset = pageEl
+      ? parseFloat(pageEl.style.getPropertyValue('--v2-sticky-bottom'))
+      : NaN;
+    const barOffset = Number.isFinite(rawOffset) ? rawOffset : 185;
+    const targetY = Math.max(
+      0,
+      el.getBoundingClientRect().top + window.scrollY - barOffset + 2
+    );
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
   };
 
   const handleResetFilters = () => {
@@ -399,15 +408,7 @@ export default function ProductsV2Client({
   }, [quickViewProduct, groups]);
 
   return (
-    <>
-      {/* Top Scroll Progress Bar (GPU scaleX only) */}
-      <div className={styles.scrollProgressTrack} aria-hidden="true">
-        <div
-          className={styles.scrollProgressFill}
-          style={{ transform: `scaleX(${scrollProgress})` }}
-        />
-      </div>
-
+    <div data-v2-page="" className={styles.pageInner}>
       <HeroSpotlight
         featuredProduct={spotlightProduct}
         preloadSpinProduct={preloadSpinProduct}
@@ -437,6 +438,7 @@ export default function ProductsV2Client({
         activeSlug={activeSlug}
         searchQuery={searchQuery}
         totalProducts={allProducts.length}
+        scrollProgress={scrollProgress}
         onSelectCategory={handleSelectCategory}
         onSearchChange={setSearchQuery}
       />
@@ -557,6 +559,6 @@ export default function ProductsV2Client({
         onRemovePick={handleToggleFavourite}
         onInspectProduct={handleOpenQuickViewFromPicks}
       />
-    </>
+    </div>
   );
 }

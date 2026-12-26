@@ -36,26 +36,8 @@
   border: 0;
 }
 
-/* ==========================================================================
-   TOP SCROLL PROGRESS BAR (GPU scaleX only)
-   ========================================================================== */
-.scrollProgressTrack {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background-color: rgba(246, 233, 213, 0.45);
-  z-index: 120;
-  pointer-events: none;
-}
-
-.scrollProgressFill {
+.pageInner {
   width: 100%;
-  height: 100%;
-  transform-origin: left center;
-  background: linear-gradient(90deg, var(--v2-orange) 0%, var(--v2-purple) 100%);
-  will-change: transform;
 }
 
 /* ==========================================================================
@@ -64,10 +46,10 @@
 .hero {
   position: relative;
   width: 100%;
-  padding: clamp(28px, 4vw, 56px) 0 0;
+  padding: clamp(24px, 3.6vw, 48px) 0 0;
   background:
-    radial-gradient(circle at 80% 35%, rgba(241, 89, 43, 0.1) 0%, transparent 45%),
-    radial-gradient(circle at 18% 20%, rgba(109, 86, 134, 0.1) 0%, transparent 42%),
+    radial-gradient(ellipse 44% 52% at 78% 58%, rgba(241, 89, 43, 0.08) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 48% at 22% 54%, rgba(109, 86, 134, 0.07) 0%, transparent 70%),
     var(--v2-cream);
   overflow: hidden;
 }
@@ -670,18 +652,41 @@
 }
 
 /* ==========================================================================
-   3. STICKY CATEGORY BAR + SEARCH
+   3. STICKY CATEGORY BAR + EXPANDABLE SEARCH + BOTTOM PROGRESS LINE
    ========================================================================== */
+.stickySentinel {
+  width: 100%;
+  height: 1px;
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+
 .stickyBarWrap {
   position: sticky;
-  top: calc(var(--navbar-height, 64px) + 52px);
-  z-index: 45;
+  top: var(--v2-sticky-top, 128px);
+  z-index: 90;
   width: 100%;
-  background-color: rgba(255, 252, 238, 0.96);
-  backdrop-filter: blur(10px);
-  border-bottom: 1.5px solid var(--v2-sand);
-  box-shadow: 0 6px 20px rgba(40, 30, 25, 0.06);
-  padding: 10px clamp(12px, 3vw, 32px);
+  background-color: var(--v2-cream);
+  border-bottom: 1px solid rgba(246, 233, 213, 0.95);
+  box-shadow: none;
+  padding: 6px clamp(12px, 3vw, 28px) 9px;
+  transition: box-shadow 200ms ease;
+}
+
+.stickyBarStuck {
+  box-shadow: 0 10px 26px rgba(40, 30, 25, 0.08);
+}
+
+/* Extends solid #FFFCEE behind the navbar orange wave so cards never peek through */
+.stickyBarStuck::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 92px;
+  background-color: var(--v2-cream);
+  pointer-events: none;
 }
 
 .stickyBarInner {
@@ -689,18 +694,26 @@
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
-.thumbRail {
+.railOuter {
+  position: relative;
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
+}
+
+.thumbRail {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   overflow-x: auto;
   scroll-behavior: smooth;
-  padding: 4px 2px;
+  padding: 3px 2px;
   scrollbar-width: none;
 }
 
@@ -708,13 +721,95 @@
   display: none;
 }
 
+/* Soft edge fade on cut-off sides so truncated words dissolve smoothly before the arrow */
+.thumbRail[data-fade="right"] {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(100% - 84px),
+    rgba(0, 0, 0, 0.28) calc(100% - 44px),
+    transparent calc(100% - 16px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(100% - 84px),
+    rgba(0, 0, 0, 0.28) calc(100% - 44px),
+    transparent calc(100% - 16px),
+    transparent 100%
+  );
+}
+
+.thumbRail[data-fade="left"] {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 16px,
+    rgba(0, 0, 0, 0.28) 44px,
+    #000 84px,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 16px,
+    rgba(0, 0, 0, 0.28) 44px,
+    #000 84px,
+    #000 100%
+  );
+}
+
+.thumbRail[data-fade="both"] {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 16px,
+    rgba(0, 0, 0, 0.28) 44px,
+    #000 84px,
+    #000 calc(100% - 84px),
+    rgba(0, 0, 0, 0.28) calc(100% - 44px),
+    transparent calc(100% - 16px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 16px,
+    rgba(0, 0, 0, 0.28) 44px,
+    #000 84px,
+    #000 calc(100% - 84px),
+    rgba(0, 0, 0, 0.28) calc(100% - 44px),
+    transparent calc(100% - 16px),
+    transparent 100%
+  );
+}
+
+.glidingPill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: var(--v2-orange);
+  box-shadow: 0 4px 12px rgba(241, 89, 43, 0.25);
+  z-index: 0;
+  pointer-events: none;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
 .catThumbBtn {
+  position: relative;
+  z-index: 1;
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 4px 12px 4px 5px;
+  padding: 3px 12px 3px 4px;
   border-radius: 9999px;
   border: 1.5px solid var(--v2-sand);
   background-color: #FFFFFF;
@@ -723,10 +818,10 @@
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  transition: transform 160ms ease, border-color 160ms ease, color 180ms ease;
 }
 
-.catThumbBtn:hover {
+.catThumbBtn:not(.catThumbActive):hover {
   border-color: var(--v2-orange);
   transform: translateY(-1px);
 }
@@ -737,15 +832,14 @@
 }
 
 .catThumbActive {
-  background-color: var(--v2-orange);
-  border-color: var(--v2-orange);
+  background-color: transparent;
+  border-color: transparent;
   color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(241, 89, 43, 0.25);
 }
 
 .catThumbCircle {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background-color: var(--v2-sand);
   display: flex;
@@ -756,25 +850,114 @@
 }
 
 .catThumbActive .catThumbCircle {
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: rgba(255, 255, 255, 0.95);
 }
 
 .catThumbImg {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
 }
 
-.searchWrap {
-  position: relative;
-  flex: 0 0 clamp(200px, 22vw, 270px);
+.railArrowBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--v2-sand);
+  background-color: rgba(255, 253, 248, 0.96);
+  color: var(--v2-purple);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(40, 30, 25, 0.14);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.railArrowBtn:hover {
+  background-color: var(--v2-orange);
+  border-color: var(--v2-orange);
+  color: #FFFFFF;
+}
+
+.railArrowBtn:focus-visible {
+  outline: 2.5px solid var(--v2-orange);
+  outline-offset: 2px;
+}
+
+.railArrowLeft {
+  left: 2px;
+}
+
+.railArrowRight {
+  right: 2px;
+}
+
+/* Expandable Search Control */
+.searchControl {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
 }
 
+.searchIconBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--v2-sand);
+  background-color: #FFFFFF;
+  color: var(--v2-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(40, 30, 25, 0.05);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.searchIconBtn:hover {
+  background-color: var(--v2-orange);
+  border-color: var(--v2-orange);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.searchIconBtn:focus-visible {
+  outline: 3px solid var(--v2-orange);
+  outline-offset: 2px;
+}
+
+.searchFieldBox {
+  position: relative;
+  width: clamp(210px, 23vw, 275px);
+  display: flex;
+  align-items: center;
+  animation: searchExpand 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes searchExpand {
+  from {
+    opacity: 0.4;
+    transform: scaleX(0.86);
+    transform-origin: right center;
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+    transform-origin: right center;
+  }
+}
+
 .searchIcon {
   position: absolute;
-  left: 14px;
+  left: 13px;
   color: var(--v2-ink-muted);
   pointer-events: none;
   display: flex;
@@ -784,7 +967,7 @@
 .searchInput {
   width: 100%;
   min-height: 44px;
-  padding: 9px 40px 9px 38px;
+  padding: 8px 40px 8px 36px;
   border-radius: 9999px;
   border: 1.5px solid var(--v2-sand);
   background-color: #FFFFFF;
@@ -801,6 +984,14 @@
   opacity: 0.8;
 }
 
+.searchInput::-webkit-search-cancel-button,
+.searchInput::-webkit-search-decoration,
+.searchInput::-webkit-search-results-button,
+.searchInput::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .searchInput:focus {
   border-color: var(--v2-orange);
   box-shadow: 0 0 0 3px rgba(241, 89, 43, 0.14);
@@ -808,14 +999,14 @@
 
 .searchClear {
   position: absolute;
-  right: 6px;
+  right: 5px;
   width: 34px;
   height: 34px;
   border-radius: 50%;
   border: none;
   background-color: var(--v2-sand);
   color: var(--v2-ink);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
   cursor: pointer;
   display: flex;
@@ -826,6 +1017,26 @@
 .searchClear:hover {
   background-color: var(--v2-orange);
   color: #FFFFFF;
+}
+
+/* Thin orange scroll progress bar along the bottom edge of the category bar */
+.barProgressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: rgba(246, 233, 213, 0.55);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.barProgressFill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--v2-orange);
+  transform-origin: left center;
+  will-change: transform;
 }
 
 /* ==========================================================================
@@ -855,7 +1066,7 @@
 .categorySection {
   width: 100%;
   padding: clamp(28px, 4.5vw, 56px) clamp(14px, 3.5vw, 40px) clamp(36px, 5vw, 64px);
-  scroll-margin-top: 205px;
+  scroll-margin-top: calc(var(--v2-sticky-bottom, 185px) + 14px);
 }
 
 .categoryInner {
@@ -1787,11 +1998,11 @@
    ========================================================================== */
 @media (max-width: 1024px) {
   .stickyBarWrap {
-    top: calc(var(--navbar-height, 52px) + 38px);
+    top: var(--v2-sticky-top, 108px);
   }
 
   .categorySection {
-    scroll-margin-top: 215px;
+    scroll-margin-top: calc(var(--v2-sticky-bottom, 175px) + 14px);
   }
 
   .productGrid {
@@ -1832,27 +2043,44 @@
     width: 175px;
     height: 175px;
   }
-
-  .stickyBarInner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-  }
-
-  .searchWrap {
-    flex: 0 0 auto;
-    width: 100%;
-  }
 }
 
 @media (max-width: 600px) {
   .stickyBarWrap {
-    top: calc(var(--navbar-height, 48px) + 34px);
-    padding: 8px 12px;
+    top: var(--v2-sticky-top, 100px);
+    padding: 6px 12px 8px;
+  }
+
+  .stickyBarInner {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .railOuter {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
+  .railArrowBtn {
+    display: none;
+  }
+
+  .searchControl {
+    flex: 0 0 auto;
+  }
+
+  .searchControlOpen {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  .searchFieldBox {
+    width: 100%;
   }
 
   .categorySection {
-    scroll-margin-top: 235px;
+    scroll-margin-top: calc(var(--v2-sticky-bottom, 175px) + 12px);
     padding: 24px 12px 32px;
   }
 
@@ -2020,7 +2248,8 @@
   .productCardHighlight,
   .heartBtnPop,
   .quickViewBackdrop,
-  .quickViewCard {
+  .quickViewCard,
+  .searchFieldBox {
     animation: none !important;
   }
 
@@ -2029,6 +2258,10 @@
     transform: none !important;
   }
 
+  .stickyBarWrap,
+  .glidingPill,
+  .railArrowBtn,
+  .searchIconBtn,
   .floatingParallaxWrap,
   .floatingMiniBtn,
   .organicBlob,
