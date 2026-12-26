@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Product } from '@/data/products';
 import { ProductCategory } from '@/data/categories';
 import styles from './ProductsV2.module.css';
@@ -98,6 +99,16 @@ export default function CategoryProductSection({
             </h2>
             <p className={styles.categorySubtitle}>{category.subtitle}</p>
           </div>
+
+          <Link
+            href={`/products/${category.slug}`}
+            className={styles.categoryViewLink}
+          >
+            <span>View collection</span>
+            <span className={styles.categoryViewArrow} aria-hidden="true">
+              →
+            </span>
+          </Link>
         </header>
 
         <div
