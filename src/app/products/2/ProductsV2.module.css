@@ -121,6 +121,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+  min-height: 52px;
 }
 
 .surpriseBtn {
@@ -179,6 +180,7 @@
   justify-content: center;
   gap: 8px;
   min-height: 48px;
+  max-width: 100%;
   padding: 11px 20px;
   border-radius: 9999px;
   border: 1.5px solid var(--v2-purple);
@@ -188,6 +190,13 @@
   font-weight: 800;
   cursor: pointer;
   transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.jumpBtn span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: clamp(190px, 28vw, 320px);
 }
 
 .jumpBtn:hover {
@@ -357,7 +366,12 @@
   border: 1.5px solid var(--v2-sand);
   box-shadow: 0 8px 22px rgba(40, 30, 25, 0.08);
   text-align: center;
+  min-width: min(100%, 240px);
+  min-height: 62px;
   max-width: 92%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .spotlightCat {
@@ -422,6 +436,10 @@
 .floatingMiniActive {
   border-color: var(--v2-orange);
   box-shadow: 0 0 0 3px rgba(241, 89, 43, 0.2);
+}
+
+.floatingMiniFlick {
+  transition: transform 75ms ease-out, opacity 75ms ease-out;
 }
 
 .floatingMiniImg {
@@ -1418,6 +1436,7 @@
   width: 100%;
   max-width: 580px;
   max-height: 92vh;
+  overflow-x: hidden;
   overflow-y: auto;
   border-radius: 30px;
   background-color: var(--v2-cream);
@@ -1492,15 +1511,18 @@
 }
 
 .qvMediaRow {
+  position: relative;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin: 4px 0 14px;
+  gap: 14px;
+  margin: 4px 0 16px;
 }
 
 .qvArrowBtn {
+  position: relative;
+  z-index: 4;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -1531,14 +1553,201 @@
   outline-offset: 2px;
 }
 
-.qvStage {
-  width: min(100%, 240px);
-  aspect-ratio: 1 / 1;
-  border-radius: 9999px 9999px 30px 30px;
+/* Projector-wheel popup stage + shape classes:
+   Wheel curve positions: 0 deg = left, 90 deg = center (in focus), 180 deg = right.
+   Change --qv-wheel-speed (here and CAROUSEL_DURATION_MS in ProductQuickView.tsx) to adjust speed. */
+.qvStageWrap {
+  --qv-wheel-speed: 500ms;
+  --qv-wheel-rx: 120px;
+  --qv-wheel-ry: 44px;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  flex: 0 0 auto;
+}
+
+/* Stationary tinted backdrop pill behind the rotating products */
+.qvStage {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 -10px 22px rgba(40, 30, 25, 0.04);
+}
+
+/* Full vertical pill ("fullpill"): rounded top AND bottom like the /products capsule */
+.qvStageFullPill {
+  width: 212px;
+  max-width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 9999px;
+}
+
+/* Half pill ("halfpill"): rounded top arch with soft flat bottom */
+.qvStageHalfPill {
+  width: 236px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px 9999px 30px 30px;
+}
+
+/* Product rotation layer hovering in front of the stationary pill */
+.qvWheelStage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qvWheelSlot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  will-change: transform, opacity;
+}
+
+[data-pill-shape="fullpill"] .qvWheelSlot {
+  padding: 28px 20px;
+}
+
+.qvSlideOutLeft {
+  z-index: 2;
+  animation: qvArcCenterToLeft var(--qv-wheel-speed) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.qvSlideInFromRight {
+  z-index: 3;
+  animation: qvArcRightToCenter var(--qv-wheel-speed) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.qvSlideOutRight {
+  z-index: 2;
+  animation: qvArcCenterToRight var(--qv-wheel-speed) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.qvSlideInFromLeft {
+  z-index: 3;
+  animation: qvArcLeftToCenter var(--qv-wheel-speed) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 90 deg -> 0 deg (current leaves left along half-circle arc, upright, shrinks & fades) */
+@keyframes qvArcCenterToLeft {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  25% {
+    opacity: 0.85;
+    transform: translate3d(calc(var(--qv-wheel-rx) * -0.383), calc(var(--qv-wheel-ry) * 0.076), 0) scale(0.88);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translate3d(calc(var(--qv-wheel-rx) * -0.707), calc(var(--qv-wheel-ry) * 0.293), 0) scale(0.73);
+  }
+  75% {
+    opacity: 0.22;
+    transform: translate3d(calc(var(--qv-wheel-rx) * -0.924), calc(var(--qv-wheel-ry) * 0.617), 0) scale(0.58);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--qv-wheel-rx) * -1), var(--qv-wheel-ry), 0) scale(0.46);
+  }
+}
+
+/* 180 deg -> 90 deg (next enters from right along half-circle arc, upright, grows to focus) */
+@keyframes qvArcRightToCenter {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--qv-wheel-rx), var(--qv-wheel-ry), 0) scale(0.46);
+  }
+  25% {
+    opacity: 0.26;
+    transform: translate3d(calc(var(--qv-wheel-rx) * 0.924), calc(var(--qv-wheel-ry) * 0.617), 0) scale(0.58);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translate3d(calc(var(--qv-wheel-rx) * 0.707), calc(var(--qv-wheel-ry) * 0.293), 0) scale(0.74);
+  }
+  75% {
+    opacity: 0.9;
+    transform: translate3d(calc(var(--qv-wheel-rx) * 0.383), calc(var(--qv-wheel-ry) * 0.076), 0) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* 90 deg -> 180 deg (current leaves right along half-circle arc, upright, shrinks & fades) */
+@keyframes qvArcCenterToRight {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  25% {
+    opacity: 0.85;
+    transform: translate3d(calc(var(--qv-wheel-rx) * 0.383), calc(var(--qv-wheel-ry) * 0.076), 0) scale(0.88);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translate3d(calc(var(--qv-wheel-rx) * 0.707), calc(var(--qv-wheel-ry) * 0.293), 0) scale(0.73);
+  }
+  75% {
+    opacity: 0.22;
+    transform: translate3d(calc(var(--qv-wheel-rx) * 0.924), calc(var(--qv-wheel-ry) * 0.617), 0) scale(0.58);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--qv-wheel-rx), var(--qv-wheel-ry), 0) scale(0.46);
+  }
+}
+
+/* 0 deg -> 90 deg (prev enters from left along half-circle arc, upright, grows to focus) */
+@keyframes qvArcLeftToCenter {
+  0% {
+    opacity: 0;
+    transform: translate3d(calc(var(--qv-wheel-rx) * -1), var(--qv-wheel-ry), 0) scale(0.46);
+  }
+  25% {
+    opacity: 0.26;
+    transform: translate3d(calc(var(--qv-wheel-rx) * -0.924), calc(var(--qv-wheel-ry) * 0.617), 0) scale(0.58);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translate3d(calc(var(--qv-wheel-rx) * -0.707), calc(var(--qv-wheel-ry) * 0.293), 0) scale(0.74);
+  }
+  75% {
+    opacity: 0.9;
+    transform: translate3d(calc(var(--qv-wheel-rx) * -0.383), calc(var(--qv-wheel-ry) * 0.076), 0) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes qvSimpleFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes qvSimpleFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 .qvImg {
@@ -1546,6 +1755,28 @@
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 12px 22px rgba(40, 30, 25, 0.16));
+}
+
+.qvMetaWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qvTextFade {
+  animation: qvMetaFade var(--qv-wheel-speed, 500ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes qvMetaFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .qvCategoryPill {
@@ -2165,6 +2396,27 @@
     animation: sheetSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .qvMediaRow {
+    gap: 8px;
+  }
+
+  .qvStageWrap {
+    --qv-wheel-rx: 76px;
+    --qv-wheel-ry: 30px;
+  }
+
+  .qvStageFullPill {
+    width: 170px;
+  }
+
+  .qvStageHalfPill {
+    width: 190px;
+  }
+
+  [data-pill-shape="fullpill"] .qvWheelSlot {
+    padding: 24px 16px;
+  }
+
   @keyframes sheetSlideUp {
     from {
       opacity: 0;
@@ -2224,6 +2476,14 @@
     font-size: 12.5px;
   }
 
+  .qvStageFullPill {
+    width: 158px;
+  }
+
+  .qvStageHalfPill {
+    width: 170px;
+  }
+
   .qvRelatedGrid {
     gap: 6px;
   }
@@ -2234,6 +2494,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .qvSlideInFromRight,
+  .qvSlideInFromLeft,
+  .qvTextFade {
+    animation: qvSimpleFadeIn 200ms ease-out forwards !important;
+  }
+
+  .qvSlideOutLeft,
+  .qvSlideOutRight {
+    animation: qvSimpleFadeOut 200ms ease-out forwards !important;
+  }
+
   .organicBlob,
   .surpriseBtnSpinning .spinIcon,
   .sprinkleDot,
